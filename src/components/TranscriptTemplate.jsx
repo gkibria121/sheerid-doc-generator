@@ -84,7 +84,7 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
             </table>
             )}
 
-            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>Spring 2025</div>
+            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>{data.nextTerm || 'Spring 2025'}</div>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px' }}>
                 <thead>
                     <tr>

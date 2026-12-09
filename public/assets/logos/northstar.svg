@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#0f766e" stroke="#2dd4bf" stroke-width="4"/>
+  <polygon points="60,16 70,46 102,46 76,65 86,96 60,77 34,96 44,65 18,46 50,46" fill="#ffffff"/>
+  <circle cx="60" cy="60" r="16" fill="#0f766e" stroke="#14b8a6" stroke-width="3"/>
+  <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="800">NT</text>
+</svg>

@@ -4,7 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import html2canvas from 'html2canvas';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import { generateRandomData, generateTeacherData } from './utils/dataGenerator';
+import {
+  generateRandomData,
+  generateStudentFromConfig,
+  generateTeacherFromConfig,
+  loadSampleDataConfig,
+  normalizeConfig,
+} from './utils/dataGenerator';
 import {
   DEFAULT_CARD_DESIGN,
   getCardPixelDimensions,
@@ -29,6 +35,8 @@ import PrintStudioModal from './components/PrintStudioModal';
 const PRESETS_STORAGE_KEY = 'id_card_designer_presets_v1';
 
 const App = () => {
+  const [sampleConfig, setSampleConfig] = useState(null);
+  const [configSourceLabel, setConfigSourceLabel] = useState('sample-data.json');
   const [formData, setFormData] = useState(() => generateRandomData());
   const [cardDesign, setCardDesign] = useState(() => ({ ...DEFAULT_CARD_DESIGN }));
   const [savedPresets, setSavedPresets] = useState(() => {
@@ -50,6 +58,7 @@ const App = () => {
   const [userMode, setUserMode] = useState('student'); // 'student' | 'teacher'
   const [toastMsg, setToastMsg] = useState(null);
   const panStartRef = useRef({ x: 0, y: 0 });
+  const viewportRef = useRef(null);
 
   const tuitionRef = useRef(null);
   const transcriptRef = useRef(null);
@@ -92,11 +101,57 @@ const App = () => {
     }
   }, [savedPresets]);
 
+  // Load configurable /sample-data.json on initial mount
+  useEffect(() => {
+    let active = true;
+    loadSampleDataConfig().then((cfg) => {
+      if (!active) return;
+      setSampleConfig(cfg);
+      setConfigSourceLabel('sample-data.json');
+      const { formData: nextData, designPatch } = generateStudentFromConfig(cfg);
+      setFormData(nextData);
+      setCardDesign((prev) => ({ ...prev, ...designPatch }));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Compute an optimal zoom scale that fits the active cards cleanly inside the viewport
+  const computeFitScale = (canvasKey = activeCanvas, designObj = cardDesign) => {
+    const vpWidth = viewportRef.current?.clientWidth || 920;
+    const vpHeight = viewportRef.current?.clientHeight || 720;
+    const availW = Math.max(360, vpWidth - 80);
+    const availH = Math.max(320, vpHeight - 170);
+
+    if (canvasKey === 'card') {
+      const dims = getCardPixelDimensions(designObj);
+      const contentW = dims.widthPx * 2 + 48;
+      const contentH = dims.heightPx + 44;
+      const fit = Math.min(availW / contentW, availH / contentH, 0.92);
+      return Math.max(0.32, Number(fit.toFixed(2)));
+    }
+    if (canvasKey === 'main') {
+      const contentW = 2520;
+      const contentH = 1040;
+      const fit = Math.min(availW / contentW, availH / contentH, 0.72);
+      return Math.max(0.28, Number(fit.toFixed(2)));
+    }
+    const contentW = 1680;
+    const contentH = 1040;
+    const fit = Math.min(availW / contentW, availH / contentH, 0.78);
+    return Math.max(0.3, Number(fit.toFixed(2)));
+  };
+
+  // Auto-fit on initial mount and when orientation/dimensions or canvas tab change
+  useEffect(() => {
+    setScale(computeFitScale(activeCanvas, cardDesign));
+    setPanOffset({ x: 0, y: 0 });
+  }, [activeCanvas, cardDesign.widthMm, cardDesign.heightMm]);
+
   // Adjust comfortable zoom when switching between ID Card and full-page docs
   const handleCanvasChange = (nextKey) => {
     setActiveCanvas(nextKey);
-    setPanOffset({ x: 0, y: 0 });
-    setScale(nextKey === 'card' ? (isVerticalCard(cardDesign) ? 0.72 : 0.62) : 0.55);
   };
 
   const updateCardDesign = (patch) => {
@@ -153,25 +208,66 @@ const App = () => {
     e.target.value = '';
   };
 
+  const applyRandomFromConfig = (cfg, mode = userMode, avoidRepeats = true) => {
+    const result =
+      mode === 'student'
+        ? generateStudentFromConfig(cfg, {
+            excludeInstitutionName: avoidRepeats ? formData.universityName : null,
+            excludeStudentName: avoidRepeats ? formData.studentName : null,
+          })
+        : generateTeacherFromConfig(cfg, {
+            excludeInstitutionName: avoidRepeats ? formData.universityName : null,
+            excludeTeacherName: avoidRepeats ? formData.teacherFullName : null,
+          });
+
+    setFormData(result.formData);
+    setCardDesign((prev) => ({ ...prev, ...result.designPatch }));
+    showToast(`Loaded ${result.formData.universityName}`);
+  };
+
   const regenerateData = () => {
-    const newData = userMode === 'student' ? generateRandomData() : generateTeacherData();
-    setFormData((prev) => ({
-      ...newData,
-      universityLogo: prev.universityLogo,
-      studentPhoto: prev.studentPhoto || prev.teacherPhoto,
-      teacherPhoto: prev.teacherPhoto || prev.studentPhoto,
-    }));
+    applyRandomFromConfig(sampleConfig, userMode, true);
   };
 
   const switchMode = (mode) => {
     setUserMode(mode);
-    const newData = mode === 'student' ? generateRandomData() : generateTeacherData();
-    setFormData((prev) => ({
-      ...newData,
-      universityLogo: prev.universityLogo,
-      studentPhoto: mode === 'student' ? prev.studentPhoto || prev.teacherPhoto : null,
-      teacherPhoto: mode === 'teacher' ? prev.teacherPhoto || prev.studentPhoto : null,
-    }));
+    applyRandomFromConfig(sampleConfig, mode, false);
+  };
+
+  const handleImportJsonConfig = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const parsed = JSON.parse(event.target.result);
+        const normalized = normalizeConfig(parsed);
+        setSampleConfig(normalized);
+        setConfigSourceLabel(file.name);
+        applyRandomFromConfig(normalized, userMode, false);
+        showToast(`Imported ${file.name} (${normalized.institutions.length} schools)`);
+      } catch (err) {
+        console.error(err);
+        alert('Invalid JSON file. Please check the JSON syntax and try again.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleReloadJsonConfig = async () => {
+    const cfg = await loadSampleDataConfig();
+    setSampleConfig(cfg);
+    setConfigSourceLabel('sample-data.json');
+    applyRandomFromConfig(cfg, userMode, false);
+    showToast(`Reloaded sample-data.json (${cfg.institutions.length} schools)`);
+  };
+
+  const handleDownloadJsonConfig = () => {
+    const dataToSave = sampleConfig || normalizeConfig(null);
+    const blob = new Blob([JSON.stringify(dataToSave, null, 2)], { type: 'application/json;charset=utf-8' });
+    saveAs(blob, 'sample-data.json');
+    showToast('Downloaded sample-data.json template');
   };
 
   const handleQuickOrientation = (nextOri) => {
@@ -375,7 +471,7 @@ const App = () => {
   const handleZoomOut = () => setScale((prev) => Math.max(prev - 0.1, 0.25));
   const handleResetView = () => {
     setPanOffset({ x: 0, y: 0 });
-    setScale(activeCanvas === 'card' ? (isVerticalCard(cardDesign) ? 0.72 : 0.62) : 0.55);
+    setScale(computeFitScale(activeCanvas, cardDesign));
   };
 
   const handleWheel = (e) => {
@@ -481,6 +577,10 @@ const App = () => {
 
           {/* Right Action Buttons */}
           <div className="flex items-center gap-1.5 shrink-0">
+            <Button size="sm" variant="flat" color="warning" onClick={regenerateData}>
+              Random
+            </Button>
+
             <Button size="sm" variant="flat" color="secondary" onClick={handleAddToQueue}>
               + Queue{printQueue.length > 0 ? ` (${printQueue.length})` : ''}
             </Button>
@@ -531,6 +631,15 @@ const App = () => {
             onBackBgImageUpload={handleBackBgImageUpload}
             onClearBackBgImage={() => updateCardDesign({ backBgImage: null })}
             onRegenerateData={regenerateData}
+            sampleConfigMeta={{
+              source: configSourceLabel,
+              institutionsCount: sampleConfig?.institutions?.length || 0,
+              studentsCount: sampleConfig?.students?.length || 0,
+              facultyCount: sampleConfig?.faculty?.length || 0,
+            }}
+            onImportJsonConfig={handleImportJsonConfig}
+            onReloadJsonConfig={handleReloadJsonConfig}
+            onDownloadJsonConfig={handleDownloadJsonConfig}
             savedPresets={savedPresets}
             onSavePreset={handleSavePreset}
             onLoadPreset={handleLoadPreset}
@@ -588,6 +697,7 @@ const App = () => {
 
           {/* Main Infinite Canvas Preview Area */}
           <div
+            ref={viewportRef}
             className="flex-grow overflow-hidden bg-zinc-900 relative cursor-grab active:cursor-grabbing flex flex-col items-center justify-center"
             onWheel={handleWheel}
             onMouseDown={handlePanStart}

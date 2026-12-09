@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#1e3a8a" stroke="#f59e0b" stroke-width="5"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M60 22 L90 34 V60 C90 79 76 92 60 99 C44 92 30 79 30 60 V34 Z" fill="#ffffff"/>
+  <path d="M60 27 L85 37 V59 C85 75 73 86 60 93 C47 86 35 75 35 59 V37 Z" fill="#1d4ed8"/>
+  <path d="M44 48 H76 V53 H44 Z M48 56 H72 V74 C66 78 54 78 48 74 Z" fill="#f59e0b"/>
+  <text x="60" y="70" text-anchor="middle" fill="#1e3a8a" font-family="Georgia, serif" font-size="16" font-weight="bold">W</text>
+</svg>

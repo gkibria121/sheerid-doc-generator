@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Divider, Input, ScrollShadow, Tab, Tabs } from '@heroui/react';
+import { Button, Divider, Input, ScrollShadow } from '@heroui/react';
 import {
   BACKGROUND_GRADIENT_PRESETS,
   BACKGROUND_PATTERNS,
@@ -96,6 +96,10 @@ const CardDesignerSidebar = ({
   onBackBgImageUpload,
   onClearBackBgImage,
   onRegenerateData,
+  sampleConfigMeta,
+  onImportJsonConfig,
+  onReloadJsonConfig,
+  onDownloadJsonConfig,
   savedPresets,
   onSavePreset,
   onLoadPreset,
@@ -170,36 +174,39 @@ const CardDesignerSidebar = ({
     <div className="w-[360px] flex-shrink-0 border-r border-divider bg-content1 z-20 flex flex-col h-full no-print">
       {/* Sidebar Header Tabs */}
       <div className="px-3 pt-3 pb-2 border-b border-divider">
-        <Tabs
+        <div
+          role="tablist"
           aria-label="ID Card Designer Panels"
-          selectedKey={sidebarTab}
-          onSelectionChange={setSidebarTab}
-          size="sm"
-          fullWidth
-          color="primary"
-          variant="solid"
-          classNames={{
-            tabList: 'bg-content2 p-1 rounded-lg',
-            tab: 'text-xs font-semibold h-8',
-          }}
+          className="grid grid-cols-4 gap-1 bg-content2 p-1 rounded-lg"
         >
-          <Tab key="design" title="Design" />
-          <Tab key="background" title="Background" />
-          <Tab key="info" title="Card Info" />
-          <Tab
-            key="queue"
-            title={
-              <span className="flex items-center gap-1">
-                Print
-                {printQueue.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-primary text-white font-bold">
-                    {printQueue.length}
+          {[
+            { id: 'design', label: 'Design' },
+            { id: 'background', label: 'Style' },
+            { id: 'info', label: 'Card Info' },
+            { id: 'queue', label: 'Print', badge: printQueue.length },
+          ].map((tab) => {
+            const active = sidebarTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSidebarTab(tab.id)}
+                className={`h-8 rounded-md text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${
+                  active ? 'bg-primary text-white shadow-sm' : 'text-foreground/70 hover:text-foreground hover:bg-content1/50'
+                }`}
+              >
+                <span>{tab.label}</span>
+                {tab.badge > 0 && (
+                  <span className={`px-1.5 rounded-full text-[10px] font-bold ${active ? 'bg-white/25 text-white' : 'bg-primary text-white'}`}>
+                    {tab.badge}
                   </span>
                 )}
-              </span>
-            }
-          />
-        </Tabs>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <ScrollShadow className="flex-1 p-4">
@@ -844,6 +851,13 @@ const CardDesignerSidebar = ({
                       </Button>
                     )}
                   </div>
+                  <input
+                    type="url"
+                    placeholder="Or paste background image URL (https://... or /path.png)"
+                    value={cardDesign.bgImage && !cardDesign.bgImage.startsWith('data:') ? cardDesign.bgImage : ''}
+                    onChange={(e) => onUpdateDesign({ bgType: 'image', bgImage: e.target.value || null })}
+                    className="w-full mt-2 px-2.5 py-1.5 text-[11px] rounded-md border border-divider bg-content1 text-foreground focus:outline-none focus:border-primary"
+                  />
                 </div>
 
                 {cardDesign.bgImage && (
@@ -978,7 +992,34 @@ const CardDesignerSidebar = ({
               </Button>
             </div>
 
-            {/* Uploads */}
+            {/* Configurable JSON Data Source Controls */}
+            <div className="bg-content2/50 p-2.5 rounded-lg border border-divider flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-foreground/75">
+                  JSON Data Source
+                </span>
+                <span className="text-[10px] font-mono text-primary">
+                  {sampleConfigMeta?.source || 'sample-data.json'}
+                </span>
+              </div>
+              <div className="text-[10px] text-foreground/60 font-mono">
+                {sampleConfigMeta?.institutionsCount || 0} schools · {sampleConfigMeta?.studentsCount || 0} students · {sampleConfigMeta?.facultyCount || 0} faculty
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <Button as="label" size="sm" variant="flat" color="primary" className="cursor-pointer text-[11px] h-7 min-w-0 px-2">
+                  Import JSON
+                  <input type="file" accept="application/json,.json" onChange={onImportJsonConfig} className="hidden" />
+                </Button>
+                <Button size="sm" variant="flat" className="text-[11px] h-7 min-w-0 px-2" onClick={onReloadJsonConfig}>
+                  Reload File
+                </Button>
+                <Button size="sm" variant="flat" className="text-[11px] h-7 min-w-0 px-2" onClick={onDownloadJsonConfig}>
+                  Export JSON
+                </Button>
+              </div>
+            </div>
+
+            {/* Uploads & Direct Image Links */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="bg-content2/40 p-2 rounded-lg border border-divider flex flex-col gap-1.5">
                 <label className="text-[11px] font-semibold text-foreground/80">School / Uni Logo</label>
@@ -993,6 +1034,14 @@ const CardDesignerSidebar = ({
                     </Button>
                   )}
                 </div>
+                <input
+                  type="text"
+                  name="universityLogo"
+                  placeholder="Logo URL or /path"
+                  value={formData.universityLogo && !formData.universityLogo.startsWith('data:') ? formData.universityLogo : ''}
+                  onChange={onInputChange}
+                  className="w-full px-2 py-1 text-[10px] rounded border border-divider bg-content1 text-foreground font-mono"
+                />
               </div>
               <div className="bg-content2/40 p-2 rounded-lg border border-divider flex flex-col gap-1.5">
                 <label className="text-[11px] font-semibold text-foreground/80">
@@ -1009,6 +1058,18 @@ const CardDesignerSidebar = ({
                     </Button>
                   )}
                 </div>
+                <input
+                  type="text"
+                  name={userMode === 'student' ? 'studentPhoto' : 'teacherPhoto'}
+                  placeholder="Photo URL or /path"
+                  value={
+                    ((userMode === 'student' ? formData.studentPhoto : formData.teacherPhoto) || '').startsWith('data:')
+                      ? ''
+                      : (userMode === 'student' ? formData.studentPhoto : formData.teacherPhoto) || ''
+                  }
+                  onChange={onInputChange}
+                  className="w-full px-2 py-1 text-[10px] rounded border border-divider bg-content1 text-foreground font-mono"
+                />
               </div>
             </div>
 

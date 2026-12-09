@@ -41,10 +41,10 @@ const ScheduleTemplate = forwardRef(({ data }, ref) => {
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.code}</td>
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.name}</td>
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.hours}</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>Mon, Wed, Fri</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>10:00 AM - 10:50 AM</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>DERR 238</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>Williams, D.</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.days || 'Mon, Wed, Fri'}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.time || '10:00 AM - 10:50 AM'}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.location || 'DERR 238'}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.instructor || 'Williams, D.'}</td>
                     </tr>
                 )) : (
                     <tr><td colSpan="7" style={{ border: '1px solid #ddd', padding: '10px' }}>No schedule data</td></tr>

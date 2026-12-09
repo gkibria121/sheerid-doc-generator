@@ -1,0 +1,549 @@
+{
+  "_meta": {
+    "description": "Configurable sample data for Student & School ID Card Designer and Academic Documents. Replace logoUrl, photoUrl, or backgroundImageUrl with any local path (e.g. /my-logo.png) or direct image URL (https://...).",
+    "version": "1.0"
+  },
+  "institutions": [
+    {
+      "id": "westbrook-uni",
+      "name": "Westbrook University",
+      "abbr": "WBU",
+      "city": "Madison",
+      "state": "WI",
+      "zip": "53706",
+      "address": "1420 Westbrook Pkwy, Madison, WI 53706",
+      "domain": "westbrook.edu",
+      "logoUrl": "/assets/logos/westbrook.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#1d4ed8",
+      "secondaryColor": "#0ea5e9",
+      "cardSubtitle": "STUDENT IDENTIFICATION CARD",
+      "facultyCardSubtitle": "FACULTY & STAFF ID CARD",
+      "cardNotice": "This card is the property of Westbrook University and must be surrendered upon request. If found, please return to the Campus Card Office.",
+      "facultyCardNotice": "This identification card is the property of Westbrook University. Faculty members must carry this badge on campus. If found, return to Human Resources.",
+      "emergencyContact": "Campus Safety: (608) 555-0140 | Card Office: (608) 555-0192",
+      "facultyEmergencyContact": "Campus Safety: (608) 555-0140 | HR Office: (608) 555-0188",
+      "officials": {
+        "dean": "Dr. Eleanor Vance, PhD",
+        "registrar": "Marcus Sterling",
+        "hr": "Patricia Alvarez",
+        "principal": "Dr. Arthur Pendelton",
+        "provost": "Dr. Hannah Cho"
+      },
+      "tuition": {
+        "base": 9650,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    },
+    {
+      "id": "northstar-tech",
+      "name": "Northstar Institute of Technology",
+      "abbr": "NIT",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "97205",
+      "address": "850 Innovation Way, Portland, OR 97205",
+      "domain": "northstartech.edu",
+      "logoUrl": "/assets/logos/northstar.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#0f766e",
+      "secondaryColor": "#14b8a6",
+      "cardSubtitle": "CAMPUS ACCESS & STUDENT ID",
+      "facultyCardSubtitle": "FACULTY RESEARCH & ACCESS ID",
+      "cardNotice": "Property of Northstar Institute of Technology. Required for lab access, library services, and campus transit. Return found cards to Security Desk.",
+      "facultyCardNotice": "Official faculty credential of Northstar Institute of Technology. Non-transferable. If found, please return to the Faculty Services Office.",
+      "emergencyContact": "Campus Security: (503) 555-0122 | Registrar: (503) 555-0174",
+      "facultyEmergencyContact": "Campus Security: (503) 555-0122 | HR Dept: (503) 555-0165",
+      "officials": {
+        "dean": "Dr. Victor Ramirez, PhD",
+        "registrar": "Claire Bennett",
+        "hr": "David Okafor",
+        "principal": "Dr. Evelyn Shaw",
+        "provost": "Dr. Samuel Kim"
+      },
+      "tuition": {
+        "base": 9800,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    },
+    {
+      "id": "oakridge-high",
+      "name": "Oakridge Preparatory Academy",
+      "abbr": "OPA",
+      "city": "Raleigh",
+      "state": "NC",
+      "zip": "27607",
+      "address": "410 Oakridge Campus Rd, Raleigh, NC 27607",
+      "domain": "oakridgeprep.edu",
+      "logoUrl": "/assets/logos/oakridge.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#047857",
+      "secondaryColor": "#10b981",
+      "cardSubtitle": "HIGH SCHOOL STUDENT ID",
+      "facultyCardSubtitle": "EDUCATOR & STAFF ID CARD",
+      "cardNotice": "Property of Oakridge Preparatory Academy. Students must display this ID during school hours and school-sponsored events.",
+      "facultyCardNotice": "Official staff badge of Oakridge Preparatory Academy. If found, please return to the Main Administrative Office.",
+      "emergencyContact": "Main Office: (919) 555-0118 | Attendance: (919) 555-0145",
+      "facultyEmergencyContact": "Main Office: (919) 555-0118 | District HR: (919) 555-0190",
+      "officials": {
+        "dean": "Dr. Miriam Holloway, EdD",
+        "registrar": "Thomas Gallagher",
+        "hr": "Sandra Morales",
+        "principal": "Dr. Robert Chen",
+        "provost": "Dr. Katherine Brooks"
+      },
+      "tuition": {
+        "base": 9400,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    },
+    {
+      "id": "crescent-bay",
+      "name": "Crescent Bay College",
+      "abbr": "CBC",
+      "city": "San Diego",
+      "state": "CA",
+      "zip": "92109",
+      "address": "2200 Pacific Crest Blvd, San Diego, CA 92109",
+      "domain": "crescentbay.edu",
+      "logoUrl": "/assets/logos/crescent-bay.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#b91c1c",
+      "secondaryColor": "#f59e0b",
+      "cardSubtitle": "OFFICIAL STUDENT ID CARD",
+      "facultyCardSubtitle": "FACULTY IDENTIFICATION CARD",
+      "cardNotice": "This card remains the property of Crescent Bay College. Non-transferable. If found, please drop in any campus mail box or return to Student Union.",
+      "facultyCardNotice": "Property of Crescent Bay College. Required for building access and faculty services. Return found cards to Human Resources.",
+      "emergencyContact": "Campus Police: (619) 555-0166 | Student Affairs: (619) 555-0131",
+      "facultyEmergencyContact": "Campus Police: (619) 555-0166 | HR Office: (619) 555-0180",
+      "officials": {
+        "dean": "Dr. Sofia Delgado, PhD",
+        "registrar": "Kenneth Brooks",
+        "hr": "Laura Whitfield",
+        "principal": "Dr. Anthony Morales",
+        "provost": "Dr. Nadia Rahman"
+      },
+      "tuition": {
+        "base": 9550,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    },
+    {
+      "id": "summit-valley",
+      "name": "Summit Valley University",
+      "abbr": "SVU",
+      "city": "Boulder",
+      "state": "CO",
+      "zip": "80302",
+      "address": "905 Alpine Ridge Dr, Boulder, CO 80302",
+      "domain": "summitvalley.edu",
+      "logoUrl": "/assets/logos/summit-valley.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#6d28d9",
+      "secondaryColor": "#a855f7",
+      "cardSubtitle": "UNIVERSITY STUDENT ID CARD",
+      "facultyCardSubtitle": "UNIVERSITY FACULTY ID CARD",
+      "cardNotice": "This ID is issued by Summit Valley University for campus identification, dining, and library borrowing privileges. Return if found.",
+      "facultyCardNotice": "Issued by Summit Valley University Office of Human Resources. If found, return to Administration Hall Room 104.",
+      "emergencyContact": "Campus Safety: (303) 555-0199 | OneCard Office: (303) 555-0154",
+      "facultyEmergencyContact": "Campus Safety: (303) 555-0199 | HR Services: (303) 555-0158",
+      "officials": {
+        "dean": "Dr. Jonathan Mercer, PhD",
+        "registrar": "Rebecca Lin",
+        "hr": "Gregory Dawson",
+        "principal": "Dr. Helena Kowalski",
+        "provost": "Dr. Benjamin Ortiz"
+      },
+      "tuition": {
+        "base": 9720,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    },
+    {
+      "id": "harborview-academy",
+      "name": "Harborview Maritime University",
+      "abbr": "HMU",
+      "city": "Annapolis",
+      "state": "MD",
+      "zip": "21401",
+      "address": "315 Chesapeake Ave, Annapolis, MD 21401",
+      "domain": "harborview.edu",
+      "logoUrl": "/assets/logos/harborview.svg",
+      "backgroundImageUrl": null,
+      "accentColor": "#0c4a6e",
+      "secondaryColor": "#0284c7",
+      "cardSubtitle": "CADET & STUDENT ID CARD",
+      "facultyCardSubtitle": "FACULTY & INSTRUCTOR ID",
+      "cardNotice": "Official campus identification of Harborview Maritime University. Must be presented upon request by campus personnel.",
+      "facultyCardNotice": "Official faculty identification of Harborview Maritime University. If found, please return to the Campus Security Office.",
+      "emergencyContact": "Harbor Security: (410) 555-0133 | Registrar: (410) 555-0177",
+      "facultyEmergencyContact": "Harbor Security: (410) 555-0133 | HR Dept: (410) 555-0179",
+      "officials": {
+        "dean": "Dr. Charles Whitaker, PhD",
+        "registrar": "Denise Foster",
+        "hr": "Raymond Ortiz",
+        "principal": "Dr. Margaret Sullivan",
+        "provost": "Dr. Paul Henderson"
+      },
+      "tuition": {
+        "base": 9600,
+        "fees": {
+          "studentService": 340,
+          "computerService": 210,
+          "library": 150,
+          "medical": 95,
+          "other": 680,
+          "intlOps": 75,
+          "insurance": 1650
+        }
+      }
+    }
+  ],
+  "students": [
+    {
+      "studentName": "Maya Lin",
+      "studentID": "248910-4102",
+      "passportNumber": "P8492014K",
+      "address": "412 Maple Grove Ln, Apt 3B",
+      "photoUrl": "/assets/avatars/student-2.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Class of 2028",
+      "bloodGroup": "O+",
+      "majorPrefix": "CS",
+      "cardIssueDate": "09/01/2025",
+      "cardValidDate": "09/01/2029",
+      "admissionDate": "08/18/2025",
+      "statementDate": "08/25/2025",
+      "dueDate": "09/15/2025",
+      "issueDate": "11/10/2025"
+    },
+    {
+      "studentName": "Liam O'Connor",
+      "studentID": "391045-8821",
+      "passportNumber": "P5104832M",
+      "address": "788 Cedar Ridge Ave",
+      "photoUrl": "/assets/avatars/student-1.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Class of 2027",
+      "bloodGroup": "A+",
+      "majorPrefix": "BA",
+      "cardIssueDate": "08/28/2024",
+      "cardValidDate": "08/28/2028",
+      "admissionDate": "08/15/2024",
+      "statementDate": "08/20/2025",
+      "dueDate": "09/12/2025",
+      "issueDate": "11/12/2025"
+    },
+    {
+      "studentName": "Devon Brooks",
+      "studentID": "512094-3309",
+      "passportNumber": "P7321940C",
+      "address": "1190 Sycamore St, Unit 12",
+      "photoUrl": "/assets/avatars/student-3.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Class of 2029",
+      "bloodGroup": "B+",
+      "majorPrefix": "BIO",
+      "cardIssueDate": "09/04/2025",
+      "cardValidDate": "09/04/2029",
+      "admissionDate": "08/20/2025",
+      "statementDate": "08/29/2025",
+      "dueDate": "09/19/2025",
+      "issueDate": "11/14/2025"
+    },
+    {
+      "studentName": "Elena Rostova",
+      "studentID": "674219-1054",
+      "passportNumber": "P9910421R",
+      "address": "254 Birchwood Terrace",
+      "photoUrl": "/assets/avatars/student-2.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Grade 12",
+      "bloodGroup": "AB+",
+      "majorPrefix": "PSY",
+      "cardIssueDate": "09/02/2025",
+      "cardValidDate": "06/30/2027",
+      "admissionDate": "08/14/2024",
+      "statementDate": "08/22/2025",
+      "dueDate": "09/14/2025",
+      "issueDate": "11/18/2025"
+    },
+    {
+      "studentName": "Noah Patel",
+      "studentID": "782340-5519",
+      "passportNumber": "P4182756J",
+      "address": "903 Willow Creek Blvd",
+      "photoUrl": "/assets/avatars/student-1.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Undergraduate",
+      "bloodGroup": "O-",
+      "majorPrefix": "CS",
+      "cardIssueDate": "01/18/2025",
+      "cardValidDate": "01/18/2029",
+      "admissionDate": "01/08/2025",
+      "statementDate": "08/27/2025",
+      "dueDate": "09/17/2025",
+      "issueDate": "11/20/2025"
+    },
+    {
+      "studentName": "Amara Mensah",
+      "studentID": "845612-7740",
+      "passportNumber": "P6209184N",
+      "address": "641 Lakeside Commons",
+      "photoUrl": "/assets/avatars/student-3.svg",
+      "term": "Fall 2025",
+      "nextTerm": "Spring 2026",
+      "academicYear": "Class of 2028",
+      "bloodGroup": "A-",
+      "majorPrefix": "MKT",
+      "cardIssueDate": "09/03/2025",
+      "cardValidDate": "09/03/2029",
+      "admissionDate": "08/19/2025",
+      "statementDate": "08/24/2025",
+      "dueDate": "09/16/2025",
+      "issueDate": "11/22/2025"
+    }
+  ],
+  "faculty": [
+    {
+      "teacherTitle": "Dr.",
+      "teacherFirstName": "Daniel",
+      "teacherLastName": "Keller",
+      "teacherFullName": "Dr. Daniel Keller",
+      "employeeID": "FAC-408219",
+      "address": "518 Highland Park Rd",
+      "photoUrl": "/assets/avatars/faculty-1.svg",
+      "office": "Engineering Hall, Room 312",
+      "phone": "(555) 234-8910 ext. 3120",
+      "department": "Computer Science",
+      "college": "College of Engineering and Computer Science",
+      "position": "Associate Professor",
+      "subjects": [
+        "Data Structures and Algorithms",
+        "Distributed Systems",
+        "Software Architecture",
+        "Computer Networks"
+      ],
+      "academicYear": "Main Campus",
+      "bloodGroup": "O+",
+      "hireDate": "08/15/2019",
+      "certificationDate": "05/20/2018",
+      "payPeriodStart": "10/16/2025",
+      "payPeriodEnd": "10/30/2025",
+      "idIssueDate": "09/01/2024",
+      "idValidDate": "09/01/2028",
+      "baseSalary": 104500
+    },
+    {
+      "teacherTitle": "Prof.",
+      "teacherFirstName": "Rachel",
+      "teacherLastName": "Vargas",
+      "teacherFullName": "Prof. Rachel Vargas",
+      "employeeID": "FAC-519034",
+      "address": "1240 Meadowbrook Ln",
+      "photoUrl": "/assets/avatars/student-2.svg",
+      "office": "Science Building, Room 204",
+      "phone": "(555) 391-4420 ext. 2041",
+      "department": "Mathematics",
+      "college": "College of Natural Sciences",
+      "position": "Professor",
+      "subjects": [
+        "Linear Algebra",
+        "Applied Probability",
+        "Multivariable Calculus",
+        "Numerical Analysis"
+      ],
+      "academicYear": "Science Wing",
+      "bloodGroup": "A+",
+      "hireDate": "08/20/2016",
+      "certificationDate": "06/10/2015",
+      "payPeriodStart": "10/16/2025",
+      "payPeriodEnd": "10/30/2025",
+      "idIssueDate": "09/05/2024",
+      "idValidDate": "09/05/2028",
+      "baseSalary": 118000
+    },
+    {
+      "teacherTitle": "Dr.",
+      "teacherFirstName": "Samuel",
+      "teacherLastName": "Adeyemi",
+      "teacherFullName": "Dr. Samuel Adeyemi",
+      "employeeID": "FAC-627481",
+      "address": "307 Summit View Ct",
+      "photoUrl": "/assets/avatars/student-3.svg",
+      "office": "Business Complex, Room 418",
+      "phone": "(555) 482-7731 ext. 4180",
+      "department": "Business Administration",
+      "college": "School of Business",
+      "position": "Assistant Professor",
+      "subjects": [
+        "Corporate Finance",
+        "Strategic Management",
+        "Financial Accounting",
+        "Macroeconomics"
+      ],
+      "academicYear": "West Campus",
+      "bloodGroup": "B+",
+      "hireDate": "08/18/2022",
+      "certificationDate": "05/12/2021",
+      "payPeriodStart": "10/16/2025",
+      "payPeriodEnd": "10/30/2025",
+      "idIssueDate": "09/10/2024",
+      "idValidDate": "09/10/2028",
+      "baseSalary": 89500
+    },
+    {
+      "teacherTitle": "Ms.",
+      "teacherFirstName": "Hannah",
+      "teacherLastName": "Albright",
+      "teacherFullName": "Ms. Hannah Albright",
+      "employeeID": "FAC-734192",
+      "address": "892 Riverbend Way",
+      "photoUrl": "/assets/avatars/faculty-1.svg",
+      "office": "Liberal Arts Center, Room 115",
+      "phone": "(555) 619-3304 ext. 1152",
+      "department": "English & Literature",
+      "college": "College of Liberal Arts",
+      "position": "Senior Lecturer",
+      "subjects": [
+        "Composition and Rhetoric",
+        "Modern Literature",
+        "Technical Writing",
+        "Critical Analysis"
+      ],
+      "academicYear": "Humanities Hall",
+      "bloodGroup": "O-",
+      "hireDate": "08/22/2020",
+      "certificationDate": "06/01/2019",
+      "payPeriodStart": "10/16/2025",
+      "payPeriodEnd": "10/30/2025",
+      "idIssueDate": "09/01/2024",
+      "idValidDate": "09/01/2028",
+      "baseSalary": 72000
+    }
+  ],
+  "programs": [
+    {
+      "prefix": "CS",
+      "name": "Computer Science",
+      "college": "College of Science and Engineering",
+      "program": "Bachelor of Science",
+      "differentialTuition": 975,
+      "courses": [
+        { "code": "CS 1428", "name": "Foundations of Computer Science I", "hours": 4, "days": "Mon, Wed, Fri", "time": "09:00 AM - 09:50 AM", "location": "ENG 204", "instructor": "Keller, D." },
+        { "code": "CS 2308", "name": "Foundations of Computer Science II", "hours": 3, "days": "Tue, Thu", "time": "11:00 AM - 12:15 PM", "location": "ENG 310", "instructor": "Keller, D." },
+        { "code": "CS 3358", "name": "Data Structures & Algorithms", "hours": 3, "days": "Mon, Wed, Fri", "time": "01:00 PM - 01:50 PM", "location": "SCI 118", "instructor": "Patel, R." },
+        { "code": "MATH 2471", "name": "Calculus I", "hours": 4, "days": "Mon, Wed, Fri", "time": "10:00 AM - 10:50 AM", "location": "MATH 105", "instructor": "Vargas, R." },
+        { "code": "MATH 2358", "name": "Discrete Mathematics", "hours": 3, "days": "Tue, Thu", "time": "02:00 PM - 03:15 PM", "location": "MATH 212", "instructor": "Vargas, R." }
+      ]
+    },
+    {
+      "prefix": "BA",
+      "name": "Business Administration",
+      "college": "School of Business",
+      "program": "Bachelor of Business Admin",
+      "differentialTuition": 1100,
+      "courses": [
+        { "code": "MGT 3303", "name": "Management of Organizations", "hours": 3, "days": "Mon, Wed, Fri", "time": "10:00 AM - 10:50 AM", "location": "BUS 220", "instructor": "Adeyemi, S." },
+        { "code": "ACC 2361", "name": "Financial Accounting", "hours": 3, "days": "Tue, Thu", "time": "09:30 AM - 10:45 AM", "location": "BUS 114", "instructor": "Morris, L." },
+        { "code": "ECO 2314", "name": "Principles of Microeconomics", "hours": 3, "days": "Mon, Wed, Fri", "time": "01:00 PM - 01:50 PM", "location": "BUS 305", "instructor": "Chen, W." },
+        { "code": "FIN 3312", "name": "Corporate Finance", "hours": 3, "days": "Tue, Thu", "time": "01:00 PM - 02:15 PM", "location": "BUS 210", "instructor": "Adeyemi, S." },
+        { "code": "MKT 3343", "name": "Principles of Marketing", "hours": 3, "days": "Mon, Wed, Fri", "time": "11:00 AM - 11:50 AM", "location": "BUS 108", "instructor": "Hayes, M." }
+      ]
+    },
+    {
+      "prefix": "BIO",
+      "name": "Biology",
+      "college": "College of Natural Sciences",
+      "program": "Bachelor of Science",
+      "differentialTuition": 975,
+      "courses": [
+        { "code": "BIO 1330", "name": "Functional Biology", "hours": 3, "days": "Mon, Wed, Fri", "time": "09:00 AM - 09:50 AM", "location": "SCI 301", "instructor": "Nguyen, T." },
+        { "code": "BIO 1130", "name": "Functional Biology Lab", "hours": 1, "days": "Wed", "time": "02:00 PM - 04:00 PM", "location": "SCI 122", "instructor": "Nguyen, T." },
+        { "code": "CHEM 1341", "name": "General Chemistry I", "hours": 3, "days": "Tue, Thu", "time": "10:00 AM - 11:15 AM", "location": "CHEM 204", "instructor": "Brooks, E." },
+        { "code": "CHEM 1141", "name": "General Chemistry Lab", "hours": 1, "days": "Thu", "time": "02:00 PM - 04:00 PM", "location": "CHEM 110", "instructor": "Brooks, E." },
+        { "code": "BIO 2450", "name": "Genetics", "hours": 4, "days": "Mon, Wed, Fri", "time": "11:00 AM - 11:50 AM", "location": "SCI 214", "instructor": "Okafor, D." }
+      ]
+    },
+    {
+      "prefix": "PSY",
+      "name": "Psychology",
+      "college": "College of Liberal Arts",
+      "program": "Bachelor of Arts",
+      "differentialTuition": 850,
+      "courses": [
+        { "code": "PSY 1300", "name": "Introduction to Psychology", "hours": 3, "days": "Mon, Wed, Fri", "time": "10:00 AM - 10:50 AM", "location": "LIB 102", "instructor": "Grant, K." },
+        { "code": "PSY 3300", "name": "Lifespan Development", "hours": 3, "days": "Tue, Thu", "time": "11:00 AM - 12:15 PM", "location": "LIB 218", "instructor": "Grant, K." },
+        { "code": "PSY 3322", "name": "Brain and Behavior", "hours": 3, "days": "Mon, Wed, Fri", "time": "01:00 PM - 01:50 PM", "location": "SCI 109", "instructor": "Miller, J." },
+        { "code": "SOC 1310", "name": "Introduction to Sociology", "hours": 3, "days": "Tue, Thu", "time": "02:00 PM - 03:15 PM", "location": "LIB 114", "instructor": "Albright, H." },
+        { "code": "PSY 3341", "name": "Cognitive Processes", "hours": 3, "days": "Mon, Wed, Fri", "time": "02:00 PM - 02:50 PM", "location": "LIB 205", "instructor": "Miller, J." }
+      ]
+    },
+    {
+      "prefix": "MKT",
+      "name": "Marketing",
+      "college": "School of Business",
+      "program": "Bachelor of Business Admin",
+      "differentialTuition": 1100,
+      "courses": [
+        { "code": "MKT 3350", "name": "Consumer Behavior", "hours": 3, "days": "Mon, Wed, Fri", "time": "09:00 AM - 09:50 AM", "location": "BUS 215", "instructor": "Hayes, M." },
+        { "code": "MKT 3358", "name": "Professional Selling", "hours": 3, "days": "Tue, Thu", "time": "10:30 AM - 11:45 AM", "location": "BUS 112", "instructor": "Hayes, M." },
+        { "code": "MKT 4330", "name": "Digital Marketing Strategy", "hours": 3, "days": "Mon, Wed, Fri", "time": "01:00 PM - 01:50 PM", "location": "BUS 304", "instructor": "Adeyemi, S." },
+        { "code": "BLAW 2361", "name": "Business Law", "hours": 3, "days": "Tue, Thu", "time": "01:00 PM - 02:15 PM", "location": "BUS 118", "instructor": "Morris, L." },
+        { "code": "QMST 2333", "name": "Business Statistics", "hours": 3, "days": "Mon, Wed, Fri", "time": "11:00 AM - 11:50 AM", "location": "MATH 108", "instructor": "Vargas, R." }
+      ]
+    }
+  ],
+  "commonCourses": [
+    { "code": "ENG 1310", "name": "College Writing I", "hours": 3, "days": "Mon, Wed, Fri", "time": "08:00 AM - 08:50 AM", "location": "HUM 104", "instructor": "Albright, H." },
+    { "code": "ENG 1320", "name": "College Writing II", "hours": 3, "days": "Tue, Thu", "time": "09:30 AM - 10:45 AM", "location": "HUM 112", "instructor": "Albright, H." },
+    { "code": "HIST 1310", "name": "Modern World History", "hours": 3, "days": "Mon, Wed, Fri", "time": "11:00 AM - 11:50 AM", "location": "HUM 210", "instructor": "Dawson, G." },
+    { "code": "COMM 1310", "name": "Fundamentals of Communication", "hours": 3, "days": "Tue, Thu", "time": "01:00 PM - 02:15 PM", "location": "LIB 106", "instructor": "Foster, D." },
+    { "code": "PHIL 1305", "name": "Ethics & Critical Thinking", "hours": 3, "days": "Mon, Wed, Fri", "time": "02:00 PM - 02:50 PM", "location": "HUM 205", "instructor": "Mercer, J." }
+  ]
+}

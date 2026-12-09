@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#5b21b6" stroke="#c4b5fd" stroke-width="4"/>
+  <polygon points="22,84 50,36 68,66 80,48 98,84" fill="#ffffff"/>
+  <polygon points="50,36 59,51 50,48 41,51" fill="#a78bfa"/>
+  <rect x="22" y="84" width="76" height="8" rx="4" fill="#c4b5fd"/>
+  <text x="60" y="30" text-anchor="middle" fill="#ede9fe" font-family="Georgia, serif" font-size="11" font-weight="bold">SVU</text>
+</svg>
