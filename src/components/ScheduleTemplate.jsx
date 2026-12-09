@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const ScheduleTemplate = forwardRef(({ data }, ref) => {
@@ -20,7 +20,7 @@ const ScheduleTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
         <h1 style={{ margin: 0, fontSize: '24px', color: '#50212f' }}>{data.universityName}</h1>
@@ -108,10 +108,7 @@ const ScheduleTemplate = forwardRef(({ data }, ref) => {
       <div style={{ textAlign: 'right', fontWeight: 'bold', marginTop: '10px' }}>
         Total Registered Credits: {data.stats && data.stats.current ? data.stats.current.attempted.toFixed(2) : '0.00'}
       </div>
-
-      <div style={{ textAlign: 'center', marginTop: '30px', fontSize: '12px', color: '#777' }}>
-        Sample test schedule fixture — fictional course data for UI testing only.
-      </div>
+ 
     </div>
   );
 });

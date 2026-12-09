@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const TranscriptTemplate = forwardRef(({ data }, ref) => {
@@ -21,12 +21,12 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
         <h1 style={{ margin: 0, fontSize: '24px', color: '#50212f' }}>{data.universityName}</h1>
         <h2 style={{ margin: '5px 0', fontSize: '20px', fontWeight: 'normal' }}>
-          Office of the University Registrar (Sample)
+          Office of the University Registrar
         </h2>
         <h3 style={{ margin: '5px 0' }}>Sample Academic Transcript</h3>
       </div>
@@ -224,7 +224,7 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
       </div>
 
       <div style={{ marginTop: '40px', fontStyle: 'italic', fontSize: '12px', color: '#666', textAlign: 'center' }}>
-        *** END OF SAMPLE TRANSCRIPT — SYNTHETIC TEST FIXTURE ONLY ***
+        *** END OF TRANSCRIPT ***
       </div>
     </div>
   );

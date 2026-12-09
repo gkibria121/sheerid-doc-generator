@@ -14,7 +14,7 @@ const FALLBACK_CONFIG = {
   institutions: [
     {
       id: 'westbrook-uni',
-      name: 'Westbrook University (Sample)',
+      name: 'Westbrook University',
       abbr: 'WBU',
       city: 'Mapleton',
       state: 'WI',
@@ -36,11 +36,11 @@ const FALLBACK_CONFIG = {
       hrPhone: '(555) 014-0188',
       payrollPhone: '(555) 014-0189',
       officials: {
-        dean: 'Dr. Eleanor Vance (Sample)',
-        registrar: 'Marcus Sterling (Sample)',
-        hr: 'Patricia Alvarez (Sample)',
-        principal: 'Dr. Arthur Pendelton (Sample)',
-        provost: 'Dr. Hannah Cho (Sample)',
+        dean: 'Dr. Eleanor Vance',
+        registrar: 'Marcus Sterling',
+        hr: 'Patricia Alvarez',
+        principal: 'Dr. Arthur Pendelton',
+        provost: 'Dr. Hannah Cho',
       },
       tuition: {
         base: 9650,
@@ -272,7 +272,7 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     universityLogoFallback: inst.fallbackLogoUrl || null,
     universityAddress:
       inst.address || `1420 Sample Pkwy, ${inst.city || 'Mapleton'}, ${inst.state || 'WI'} ${inst.zip || '53000'}`,
-    studentName: studentRecord?.studentName || `${firstName} ${lastName} (Sample)`,
+    studentName: studentRecord?.studentName || `${firstName} ${lastName}`,
     studentID: studentRecord?.studentID || `TEST-${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
     passportNumber: studentRecord?.passportNumber || `SAMPLE-${faker.string.alphanumeric(5).toUpperCase()}`,
     address: studentRecord?.fullAddress || fullStudentAddress,
@@ -294,11 +294,11 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     commencementMonth,
     anticipatedGraduation,
     officials: {
-      dean: inst.officials?.dean || 'Dr. Eleanor Vance (Sample)',
-      registrar: inst.officials?.registrar || 'Marcus Sterling (Sample)',
-      hr: inst.officials?.hr || 'Patricia Alvarez (Sample)',
-      principal: inst.officials?.principal || 'Dr. Arthur Pendelton (Sample)',
-      provost: inst.officials?.provost || 'Dr. Hannah Cho (Sample)',
+      dean: inst.officials?.dean || 'Dr. Eleanor Vance',
+      registrar: inst.officials?.registrar || 'Marcus Sterling',
+      hr: inst.officials?.hr || 'Patricia Alvarez',
+      principal: inst.officials?.principal || 'Dr. Arthur Pendelton',
+      provost: inst.officials?.provost || 'Dr. Hannah Cho',
     },
     tuition,
     courses: {
@@ -353,7 +353,7 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
   const firstName = facultyRecord?.teacherFirstName || faker.person.firstName();
   const lastName = facultyRecord?.teacherLastName || faker.person.lastName();
   const title = facultyRecord?.teacherTitle || faker.helpers.arrayElement(['Dr.', 'Prof.']);
-  const fullName = facultyRecord?.teacherFullName || `${title} ${firstName} ${lastName} (Sample)`;
+  const fullName = facultyRecord?.teacherFullName || `${title} ${firstName} ${lastName}`;
 
   const today = getTodayIso();
   const facultyDefaults = buildFacultyDatePreset(today);
@@ -425,7 +425,7 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
       inst.facultyCardNotice ||
       'SAMPLE TEST FIXTURE — Fictional faculty card for UI/layout testing only.',
     idColor: inst.accentColor || '#b91c1c',
-    academicYear: facultyRecord?.academicYear || 'Main Campus (Sample)',
+    academicYear: facultyRecord?.academicYear || 'Main Campus',
     bloodGroup: facultyRecord?.bloodGroup || 'O+',
     emergencyContact:
       facultyRecord?.emergencyContact ||
@@ -434,11 +434,11 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
     baseSalary,
     salaryFormatted: formatCurrencyUsd(baseSalary),
     officials: {
-      dean: inst.officials?.dean || 'Dr. Eleanor Vance (Sample)',
-      hr: inst.officials?.hr || 'Patricia Alvarez (Sample)',
-      principal: inst.officials?.principal || 'Dr. Arthur Pendelton (Sample)',
-      provost: inst.officials?.provost || 'Dr. Hannah Cho (Sample)',
-      registrar: inst.officials?.registrar || 'Marcus Sterling (Sample)',
+      dean: inst.officials?.dean || 'Dr. Eleanor Vance',
+      hr: inst.officials?.hr || 'Patricia Alvarez',
+      principal: inst.officials?.principal || 'Dr. Arthur Pendelton',
+      provost: inst.officials?.provost || 'Dr. Hannah Cho',
+      registrar: inst.officials?.registrar || 'Marcus Sterling',
     },
     teacherPhoto: facultyRecord?.photoUrl || '/assets/avatars/faculty-1.svg',
     teacherPhotoFallback: facultyRecord?.fallbackPhotoUrl || null,

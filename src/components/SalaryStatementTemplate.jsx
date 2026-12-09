@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 import { formatMoney, getCurrencyLabel } from '../utils/currency';
 
@@ -41,7 +41,7 @@ const SalaryStatementTemplate = forwardRef(({ data }, ref) => {
         boxSizing: 'border-box',
       }}
     >
-      <SampleWatermark />
+      
 
       <div
         style={{
@@ -65,14 +65,11 @@ const SalaryStatementTemplate = forwardRef(({ data }, ref) => {
               {data.universityName}
             </div>
             <div style={{ fontSize: '10px', color: '#000000', marginBottom: '2px' }}>
-              Payroll Department (Sample) | {data.universityAddress}
+              Payroll Department | {data.universityAddress}
             </div>
             <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#000000', marginTop: '8px' }}>
-              SAMPLE SALARY STATEMENT
-            </div>
-            <div style={{ fontSize: '9px', color: '#000000' }}>
-              Currency: {getCurrencyLabel(currency)}
-            </div>
+              SALARY STATEMENT
+            </div> 
             <div style={{ fontSize: '9px', color: '#000000' }}>
               Pay Period: {payStartText} - {payEndText}
             </div>
@@ -88,7 +85,7 @@ const SalaryStatementTemplate = forwardRef(({ data }, ref) => {
           }}
         >
           <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '8px', textAlign: 'center' }}>
-            Employee Information (Sample)
+            Employee Information
           </div>
           <div style={{ fontSize: '9px' }}>
             <div style={{ marginBottom: '3px' }}>
@@ -168,7 +165,7 @@ const SalaryStatementTemplate = forwardRef(({ data }, ref) => {
             fontSize: '10px',
           }}
         >
-          <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '2px' }}>NET PAY (SAMPLE)</div>
+          <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '2px' }}>NET PAY</div>
           <div style={{ fontSize: '14px', fontWeight: 'bold' }}>{formatCurrency(netPay)}</div>
           <div style={{ fontSize: '8px', opacity: 0.8 }}>Synthetic placeholder figure for UI testing</div>
         </div>

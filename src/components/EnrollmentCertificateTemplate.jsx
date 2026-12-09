@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import SmartImage from './SmartImage';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate, formatYearMonth } from '../utils/dateUtils';
 
 const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
@@ -25,7 +25,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       {/* Header */}
       <div
@@ -132,8 +132,8 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
       <div style={{ marginTop: '64px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <div style={{ borderBottom: '1px solid #333', width: '250px', marginBottom: '10px' }} />
-          <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.registrar : 'Registrar (Sample)'}</div>
-          <div style={{ fontSize: '14px', color: '#666' }}>University Registrar (Sample)</div>
+          <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.registrar : 'Registrar'}</div>
+          <div style={{ fontSize: '14px', color: '#666' }}>University Registrar</div>
         </div>
 
         <div style={{ textAlign: 'right', fontSize: '12px', color: '#888', maxWidth: '220px' }}>

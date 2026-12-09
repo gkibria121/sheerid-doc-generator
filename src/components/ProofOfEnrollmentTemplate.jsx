@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import SmartImage from './SmartImage';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const DetailRow = ({ label, value, mono = false, emphasize = false }) => (
@@ -61,7 +61,7 @@ const ProofOfEnrollmentTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       {/* Header */}
       <div
@@ -200,9 +200,9 @@ const ProofOfEnrollmentTemplate = forwardRef(({ data }, ref) => {
         <div>
           <div style={{ borderBottom: '1px solid #0f172a', width: '250px', marginBottom: '8px' }} />
           <div style={{ fontWeight: 700, fontSize: '13px' }}>
-            {data.officials?.registrar || 'Marcus Sterling (Sample)'}
+            {data.officials?.registrar || 'Marcus Sterling'}
           </div>
-          <div style={{ fontSize: '12px', color: '#64748b' }}>University Registrar (Sample)</div>
+          <div style={{ fontSize: '12px', color: '#64748b' }}>University Registrar</div>
         </div>
         <div style={{ textAlign: 'right', fontSize: '11px', color: '#64748b', maxWidth: '240px' }}>
           Issued {issueDateText}

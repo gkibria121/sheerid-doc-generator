@@ -2,12 +2,12 @@
   "_meta": {
     "description": "Synthetic test fixtures using purely fictional institutions, RFC 2606 .example.edu domains, and 555-01xx placeholder numbers for UI and upload-flow testing only.",
     "version": "5.0-sample-fixtures",
-    "sampleOnly": true
+    "sampleOnly": false
   },
   "institutions": [
     {
       "id": "westbrook-uni",
-      "name": "Westbrook University (Sample)",
+      "name": "Westbrook University",
       "abbr": "WBU",
       "city": "Mapleton",
       "state": "WI",
@@ -27,11 +27,11 @@
       "hrPhone": "(555) 014-0188",
       "payrollPhone": "(555) 014-0189",
       "officials": {
-        "dean": "Dr. Eleanor Vance (Sample)",
-        "registrar": "Marcus Sterling (Sample)",
-        "hr": "Patricia Alvarez (Sample)",
-        "principal": "Dr. Arthur Pendelton (Sample)",
-        "provost": "Dr. Hannah Cho (Sample)"
+        "dean": "Dr. Eleanor Vance",
+        "registrar": "Marcus Sterling",
+        "hr": "Patricia Alvarez",
+        "principal": "Dr. Arthur Pendelton",
+        "provost": "Dr. Hannah Cho"
       },
       "tuition": {
         "base": 9650,
@@ -48,7 +48,7 @@
     },
     {
       "id": "crescent-bay",
-      "name": "Crescent Bay Institute (Sample)",
+      "name": "Crescent Bay Institute",
       "abbr": "CBI",
       "city": "Port Haven",
       "state": "OR",
@@ -68,11 +68,11 @@
       "hrPhone": "(555) 015-0120",
       "payrollPhone": "(555) 015-0121",
       "officials": {
-        "dean": "Dr. Clara Jensen (Sample)",
-        "registrar": "Owen Takahashi (Sample)",
-        "hr": "Nadia Brooks (Sample)",
-        "principal": "Dr. Samuel Ortiz (Sample)",
-        "provost": "Dr. Priya Nair (Sample)"
+        "dean": "Dr. Clara Jensen",
+        "registrar": "Owen Takahashi",
+        "hr": "Nadia Brooks",
+        "principal": "Dr. Samuel Ortiz",
+        "provost": "Dr. Priya Nair"
       },
       "tuition": {
         "base": 8400,
@@ -89,7 +89,7 @@
     },
     {
       "id": "harborview-college",
-      "name": "Harborview State College (Sample)",
+      "name": "Harborview State College",
       "abbr": "HSC",
       "city": "Bayside",
       "state": "MA",
@@ -109,11 +109,11 @@
       "hrPhone": "(555) 016-0140",
       "payrollPhone": "(555) 016-0141",
       "officials": {
-        "dean": "Dr. Victor Morales (Sample)",
-        "registrar": "Lydia Bennett (Sample)",
-        "hr": "Derek Holloway (Sample)",
-        "principal": "Dr. Evelyn Park (Sample)",
-        "provost": "Dr. Simon Patel (Sample)"
+        "dean": "Dr. Victor Morales",
+        "registrar": "Lydia Bennett",
+        "hr": "Derek Holloway",
+        "principal": "Dr. Evelyn Park",
+        "provost": "Dr. Simon Patel"
       },
       "tuition": {
         "base": 7950,
@@ -130,7 +130,7 @@
     },
     {
       "id": "northstar-poly",
-      "name": "Northstar Polytechnic (Sample)",
+      "name": "Northstar Polytechnic",
       "abbr": "NSP",
       "city": "Pinecrest",
       "state": "MN",
@@ -150,11 +150,11 @@
       "hrPhone": "(555) 017-0160",
       "payrollPhone": "(555) 017-0161",
       "officials": {
-        "dean": "Dr. Miriam Okafor (Sample)",
-        "registrar": "Trevor Lindqvist (Sample)",
-        "hr": "Rachel Kim (Sample)",
-        "principal": "Dr. Kenneth Walsh (Sample)",
-        "provost": "Dr. Sofia Rossi (Sample)"
+        "dean": "Dr. Miriam Okafor",
+        "registrar": "Trevor Lindqvist",
+        "hr": "Rachel Kim",
+        "principal": "Dr. Kenneth Walsh",
+        "provost": "Dr. Sofia Rossi"
       },
       "tuition": {
         "base": 10200,
@@ -171,7 +171,7 @@
     },
     {
       "id": "oakridge-academy",
-      "name": "Oakridge Technical College (Sample)",
+      "name": "Oakridge Technical College",
       "abbr": "OTC",
       "city": "Cedar Grove",
       "state": "CO",
@@ -191,11 +191,11 @@
       "hrPhone": "(555) 018-0180",
       "payrollPhone": "(555) 018-0181",
       "officials": {
-        "dean": "Dr. Jonas Lindholm (Sample)",
-        "registrar": "Amara Mensah (Sample)",
-        "hr": "Helen Carter (Sample)",
-        "principal": "Dr. Rebecca Thornton (Sample)",
-        "provost": "Dr. Mateo Silva (Sample)"
+        "dean": "Dr. Jonas Lindholm",
+        "registrar": "Amara Mensah",
+        "hr": "Helen Carter",
+        "principal": "Dr. Rebecca Thornton",
+        "provost": "Dr. Mateo Silva"
       },
       "tuition": {
         "base": 6800,
@@ -212,7 +212,7 @@
     },
     {
       "id": "summit-valley",
-      "name": "Summit Valley University (Sample)",
+      "name": "Summit Valley University",
       "abbr": "SVU",
       "city": "Highland Park",
       "state": "VT",
@@ -232,11 +232,11 @@
       "hrPhone": "(555) 019-0198",
       "payrollPhone": "(555) 019-0199",
       "officials": {
-        "dean": "Dr. Tessa Bellamy (Sample)",
-        "registrar": "Gabriel Navarro (Sample)",
-        "hr": "Brenda Whitfield (Sample)",
-        "principal": "Dr. Julian Vance (Sample)",
-        "provost": "Dr. Mei-Ling Zhou (Sample)"
+        "dean": "Dr. Tessa Bellamy",
+        "registrar": "Gabriel Navarro",
+        "hr": "Brenda Whitfield",
+        "principal": "Dr. Julian Vance",
+        "provost": "Dr. Mei-Ling Zhou"
       },
       "tuition": {
         "base": 9100,
@@ -344,7 +344,7 @@
       "college": "College of Science and Engineering",
       "position": "Associate Professor",
       "subjects": ["Software Engineering", "Distributed Systems", "UI Testing"],
-      "academicYear": "Main Campus (Sample)",
+      "academicYear": "Main Campus",
       "currency": "USD",
       "bloodGroup": "A+",
       "letterDate": "2026-12-09",
@@ -373,7 +373,7 @@
       "college": "School of Computing and Analytics",
       "position": "Senior Lecturer",
       "subjects": ["Statistical Modeling", "Data Visualization"],
-      "academicYear": "North Campus (Sample)",
+      "academicYear": "North Campus",
       "currency": "USD",
       "bloodGroup": "O-",
       "letterDate": "2026-12-09",

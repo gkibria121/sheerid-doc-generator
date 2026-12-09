@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
@@ -25,7 +25,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
         boxSizing: 'border-box',
       }}
     >
-      <SampleWatermark />
+      
 
       <div
         style={{
@@ -135,7 +135,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
                 height: '20px',
               }}
             />
-            <div style={{ fontSize: '9px', fontWeight: 'bold' }}>{data.officials?.dean || 'Dean of Faculty (Sample)'}</div>
+            <div style={{ fontSize: '9px', fontWeight: 'bold' }}>{data.officials?.dean || 'Dean of Faculty'}</div>
             <div style={{ fontSize: '8px' }}>Dean, {data.college}</div>
           </div>
 
@@ -149,7 +149,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
               }}
             />
             <div style={{ fontSize: '9px', fontWeight: 'bold' }}>
-              {data.officials?.principal || 'University Principal (Sample)'}
+              {data.officials?.principal || 'University Principal'}
             </div>
             <div style={{ fontSize: '8px' }}>Principal, {data.universityName}</div>
           </div>

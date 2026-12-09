@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
@@ -31,7 +31,7 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
         boxSizing: 'border-box',
       }}
     >
-      <SampleWatermark />
+      
 
       <div
         style={{
@@ -155,8 +155,8 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
               height: '22px',
             }}
           />
-          <div style={{ fontSize: '11px', fontWeight: 'bold' }}>{data.officials?.hr || 'HR Director (Sample)'}</div>
-          <div style={{ fontSize: '10px', marginBottom: '2px' }}>Director, Human Resources (Sample)</div>
+          <div style={{ fontSize: '11px', fontWeight: 'bold' }}>{data.officials?.hr || 'HR Director'}</div>
+          <div style={{ fontSize: '10px', marginBottom: '2px' }}>Director, Human Resources</div>
           <div style={{ fontSize: '10px' }}>{data.universityName}</div>
         </div>
 

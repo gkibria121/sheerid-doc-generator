@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
-import SmartImage from './SmartImage';
-import SampleWatermark from './SampleWatermark';
+import SmartImage from './SmartImage'; 
 import { formatCalendarDate, formatYearMonth } from '../utils/dateUtils';
 
 const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
@@ -23,7 +22,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '36px' }}>
@@ -151,8 +150,8 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
       <div style={{ marginTop: '64px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ borderBottom: '1px solid #000', width: '210px', height: '36px', marginBottom: '10px' }} />
-          <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.dean : 'Dean Name (Sample)'}</div>
-          <div style={{ fontSize: '14px', color: '#666' }}>Dean of Admissions (Sample)</div>
+          <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.dean : 'Dean Name'}</div>
+          <div style={{ fontSize: '14px', color: '#666' }}>Dean of Admissions</div>
         </div>
 
         <div

@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 import { formatMoney, getCurrencyLabel } from '../utils/currency';
 
@@ -27,7 +27,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      <SampleWatermark />
+      
 
       <div
         style={{
@@ -45,9 +45,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
         </div>
         <div style={{ textAlign: 'right' }}>
           <strong>ACCOUNT STATEMENT</strong>
-          <br />
-          Currency: {getCurrencyLabel(currency)}
-          <br />
+        
           Statement Date: {statementDateText}
           <br />
           Payment Due Date: {dueDateText}
@@ -193,13 +191,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <div style={{ marginTop: '40px', fontSize: '12px', color: '#6c757d', textAlign: 'center' }}>
-        Synthetic sample billing statement for UI and upload-flow testing only.
-        <br />
-        Contains fictional placeholder figures — not an official university billing record.
-      </div>
+      </div> 
     </div>
   );
 });

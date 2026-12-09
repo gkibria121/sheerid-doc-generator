@@ -11,7 +11,7 @@ import {
 } from '../utils/cardDesignConfig';
 import CardBarcode from './CardBarcode';
 import SmartImage from './SmartImage';
-import SampleWatermark from './SampleWatermark';
+
 import { formatCalendarDate } from '../utils/dateUtils';
 
 const LanyardSlot = ({ widthPx }) => (
@@ -209,8 +209,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             pointerEvents: 'none',
           }}
         />
-      ) : null}
-      <SampleWatermark compact />
+      ) : null} 
     </>
   );
 

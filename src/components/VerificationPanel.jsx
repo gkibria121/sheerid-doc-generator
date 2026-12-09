@@ -107,7 +107,7 @@ const VerificationPanel = ({
       return {
         ...prev,
         studentName: (prev.studentName || '').trim() || 'Sample Student',
-        universityName: (prev.universityName || '').trim() || 'Westbrook University (Sample)',
+        universityName: (prev.universityName || '').trim() || 'Westbrook University',
         universityAbbr: (prev.universityAbbr || '').trim() || 'WBU',
         term: nextTerm,
         currentAcademicYear: deriveAcademicYearRange(nextTerm, today),

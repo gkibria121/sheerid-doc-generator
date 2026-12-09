@@ -9,7 +9,7 @@ import {
 } from '../utils/cardDesignConfig';
 import CardBarcode from './CardBarcode';
 import SmartImage from './SmartImage';
-import SampleWatermark from './SampleWatermark';
+
 
 const IdCardBack = forwardRef(({ data = {}, design: designProp, role = 'student' }, ref) => {
   const design = { ...DEFAULT_CARD_DESIGN, ...(designProp || {}) };
@@ -71,8 +71,7 @@ const IdCardBack = forwardRef(({ data = {}, design: designProp, role = 'student'
           }}
         />
       )}
-
-      <SampleWatermark compact />
+ 
 
       {/* Lanyard Slot Guide */}
       {design.showLanyardSlot && (
