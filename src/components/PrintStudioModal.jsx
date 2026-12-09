@@ -66,10 +66,7 @@ const PrintStudioModal = ({
   currentDesign,
   currentRole,
   printQueue,
-  onExportFrontPng,
-  onExportBackPng,
-  onExportPrintZip,
-  isGenerating,
+  onOpenDownloadModal,
 }) => {
   const [printMode, setPrintMode] = useState('a4'); // 'pvc-single' | 'a4' | 'letter'
   const [sheetOrientation, setSheetOrientation] = useState('portrait'); // 'portrait' | 'landscape'
@@ -434,16 +431,14 @@ const PrintStudioModal = ({
                 <Button color="primary" size="md" className="font-bold" onClick={handlePrintNow}>
                   Print Now ({pages.length} {pages.length === 1 ? 'Page' : 'Pages'})
                 </Button>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button size="sm" variant="flat" onClick={onExportFrontPng} isLoading={isGenerating}>
-                    Front PNG (300 DPI)
-                  </Button>
-                  <Button size="sm" variant="flat" onClick={onExportBackPng} isLoading={isGenerating}>
-                    Back PNG (300 DPI)
-                  </Button>
-                </div>
-                <Button size="sm" color="success" variant="flat" onClick={onExportPrintZip} isLoading={isGenerating}>
-                  Download Print Pack (ZIP)
+                <Button
+                  size="sm"
+                  color="success"
+                  variant="flat"
+                  className="font-semibold"
+                  onPress={onOpenDownloadModal}
+                >
+                  Download Files...
                 </Button>
                 <p className="text-[10px] text-foreground/55 leading-snug mt-1">
                   Tip: In your browser print dialog, enable <strong>Background graphics</strong> and set <strong>Scale: 100%</strong> (Margins: None) for exact physical millimeter size.

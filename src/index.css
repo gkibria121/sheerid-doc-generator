@@ -46,6 +46,35 @@ body {
   cursor: pointer;
 }
 
+/* Native modal <dialog> scroll containment & styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+dialog.download-dialog {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: #18181b;
+  color: #f4f4f5;
+  width: min(620px, calc(100vw - 2rem));
+  max-height: 88vh;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+}
+
+dialog.download-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Fallback for older browsers without accent-color support */
 @supports not (accent-color: #3b82f6) {
   .designer-range {

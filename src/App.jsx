@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Button, Divider, Tabs, Tab } from '@heroui/react';
 import { motion, AnimatePresence } from 'framer-motion';
 import html2canvas from 'html2canvas';
@@ -31,6 +31,7 @@ import EmploymentLetterTemplate from './components/EmploymentLetterTemplate';
 import SalaryStatementTemplate from './components/SalaryStatementTemplate';
 import CardDesignerSidebar from './components/CardDesignerSidebar';
 import PrintStudioModal from './components/PrintStudioModal';
+import DownloadModal from './components/DownloadModal';
 
 const PRESETS_STORAGE_KEY = 'id_card_designer_presets_v1';
 
@@ -49,6 +50,7 @@ const App = () => {
   });
   const [printQueue, setPrintQueue] = useState([]);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+  const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [scale, setScale] = useState(0.62);
@@ -341,83 +343,249 @@ const App = () => {
     showToast('Print queue cleared');
   };
 
-  // High-res PNG export for a single element
-  const exportSingle = async (ref, filename, options = {}) => {
-    if (!ref.current) return;
+  const cardDims = getCardPixelDimensions(cardDesign);
+  const vertical = isVerticalCard(cardDesign);
+
+  const rawPersonName =
+    (userMode === 'student' ? formData.studentName : formData.teacherFullName) ||
+    (userMode === 'student' ? 'Student' : 'Faculty');
+  const safePersonName =
+    rawPersonName
+      .replace(/[^a-z0-9_-]+/gi, '_')
+      .replace(/^_+|_+$/g, '') || 'Document';
+
+  const downloadDocuments = useMemo(() => {
+    const dimText = `${cardDims.widthMm.toFixed(1)} × ${cardDims.heightMm.toFixed(1)} mm`;
+    if (userMode === 'student') {
+      return [
+        {
+          id: 'student-id-front',
+          title: 'Student ID Card — Front',
+          category: 'id-card',
+          categoryLabel: 'ID Card (300 DPI)',
+          description: `Front side • ${dimText} • Transparent corners`,
+          filename: `${safePersonName}_Student_ID_Front_300DPI.png`,
+          badge: '300 DPI',
+          transparent: true,
+          scale: 3,
+          ref: hiddenCardFrontRef,
+        },
+        {
+          id: 'student-id-back',
+          title: 'Student ID Card — Back',
+          category: 'id-card',
+          categoryLabel: 'ID Card (300 DPI)',
+          description: `Back side • ${dimText} • Transparent corners`,
+          filename: `${safePersonName}_Student_ID_Back_300DPI.png`,
+          badge: '300 DPI',
+          transparent: true,
+          scale: 3,
+          ref: hiddenCardBackRef,
+        },
+        {
+          id: 'tuition-statement',
+          title: 'Tuition Statement',
+          category: 'academic',
+          categoryLabel: 'Academic Documents',
+          description: 'Billing summary & tuition receipt • Full-page PNG',
+          filename: `${safePersonName}_Tuition_Statement.png`,
+          badge: 'PNG',
+          transparent: false,
+          scale: 2,
+          ref: hiddenTuitionRef,
+        },
+        {
+          id: 'official-transcript',
+          title: 'Official Transcript',
+          category: 'academic',
+          categoryLabel: 'Academic Documents',
+          description: 'Academic record & GPA summary • Full-page PNG',
+          filename: `${safePersonName}_Official_Transcript.png`,
+          badge: 'PNG',
+          transparent: false,
+          scale: 2,
+          ref: hiddenTranscriptRef,
+        },
+        {
+          id: 'course-schedule',
+          title: 'Course Schedule',
+          category: 'academic',
+          categoryLabel: 'Academic Documents',
+          description: 'Current term class timetable • Full-page PNG',
+          filename: `${safePersonName}_Course_Schedule.png`,
+          badge: 'PNG',
+          transparent: false,
+          scale: 2,
+          ref: hiddenScheduleRef,
+        },
+        {
+          id: 'admission-letter',
+          title: 'Admission Letter',
+          category: 'letters',
+          categoryLabel: 'Letters & Certificates',
+          description: 'Official university acceptance letter • Full-page PNG',
+          filename: `${safePersonName}_Admission_Letter.png`,
+          badge: 'PNG',
+          transparent: false,
+          scale: 2,
+          ref: hiddenAdmissionRef,
+        },
+        {
+          id: 'enrollment-cert',
+          title: 'Enrollment Certificate',
+          category: 'letters',
+          categoryLabel: 'Letters & Certificates',
+          description: 'Verification of active student enrollment • Full-page PNG',
+          filename: `${safePersonName}_Enrollment_Certificate.png`,
+          badge: 'PNG',
+          transparent: false,
+          scale: 2,
+          ref: hiddenEnrollmentRef,
+        },
+      ];
+    }
+
+    return [
+      {
+        id: 'faculty-id-front',
+        title: 'Faculty ID Card — Front',
+        category: 'id-card',
+        categoryLabel: 'ID Card (300 DPI)',
+        description: `Front side • ${dimText} • Transparent corners`,
+        filename: `${safePersonName}_Faculty_ID_Front_300DPI.png`,
+        badge: '300 DPI',
+        transparent: true,
+        scale: 3,
+        ref: hiddenTeacherIdFrontRef,
+      },
+      {
+        id: 'faculty-id-back',
+        title: 'Faculty ID Card — Back',
+        category: 'id-card',
+        categoryLabel: 'ID Card (300 DPI)',
+        description: `Back side • ${dimText} • Transparent corners`,
+        filename: `${safePersonName}_Faculty_ID_Back_300DPI.png`,
+        badge: '300 DPI',
+        transparent: true,
+        scale: 3,
+        ref: hiddenTeacherIdBackRef,
+      },
+      {
+        id: 'teaching-certificate',
+        title: 'Teaching Certificate',
+        category: 'faculty-docs',
+        categoryLabel: 'Faculty Documents',
+        description: 'Official teaching credential • Full-page PNG',
+        filename: `${safePersonName}_Teaching_Certificate.png`,
+        badge: 'PNG',
+        transparent: false,
+        scale: 2,
+        ref: hiddenTeachingCertRef,
+      },
+      {
+        id: 'employment-letter',
+        title: 'Employment Letter',
+        category: 'faculty-docs',
+        categoryLabel: 'Faculty Documents',
+        description: 'Faculty employment verification letter • Full-page PNG',
+        filename: `${safePersonName}_Employment_Letter.png`,
+        badge: 'PNG',
+        transparent: false,
+        scale: 2,
+        ref: hiddenEmploymentLetterRef,
+      },
+      {
+        id: 'salary-statement',
+        title: 'Salary Statement',
+        category: 'faculty-docs',
+        categoryLabel: 'Faculty Documents',
+        description: 'Monthly compensation & payslip • Full-page PNG',
+        filename: `${safePersonName}_Salary_Statement.png`,
+        badge: 'PNG',
+        transparent: false,
+        scale: 2,
+        ref: hiddenSalaryStatementRef,
+      },
+    ];
+  }, [userMode, safePersonName, cardDims.widthMm, cardDims.heightMm]);
+
+  const captureDocumentBlob = async (doc) => {
+    if (!doc?.ref?.current) {
+      throw new Error(`Could not locate "${doc?.title || 'document'}" for export.`);
+    }
+    const canvas = await html2canvas(doc.ref.current, {
+      backgroundColor: doc.transparent ? null : '#ffffff',
+      scale: doc.scale || 2,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+    });
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) {
+      throw new Error(`Failed to render "${doc.title}" as PNG.`);
+    }
+    return blob;
+  };
+
+  const handleDownloadSingleDoc = async (doc, onProgress) => {
     setIsGenerating(true);
     try {
-      const canvas = await html2canvas(ref.current, {
-        backgroundColor: options.transparent ? null : '#ffffff',
-        scale: options.scale || 3,
-        useCORS: true,
-        allowTaint: false,
-        logging: false,
-      });
-      canvas.toBlob((blob) => {
-        if (blob) saveAs(blob, filename);
-        setIsGenerating(false);
-      });
-    } catch (err) {
-      console.error(err);
-      alert(
-        'PNG export was blocked by a remote image host without CORS headers. Use "Print Studio" to print/save PDF, or use a CORS-enabled image URL / local upload.'
-      );
+      onProgress?.({ current: 1, total: 1, label: `Rendering ${doc.title}...` });
+      const blob = await captureDocumentBlob(doc);
+      saveAs(blob, doc.filename);
+      showToast(`Downloaded ${doc.title}`);
+    } finally {
       setIsGenerating(false);
     }
   };
 
-  const exportCardFront = () => {
-    const ref = userMode === 'student' ? hiddenCardFrontRef : hiddenTeacherIdFrontRef;
-    const rawName = (userMode === 'student' ? formData.studentName : formData.teacherFullName) || 'Card';
-    const safeName = rawName.replace(/[^a-z0-9_-]+/gi, '_');
-    exportSingle(ref, `${safeName}_ID_Front_300DPI.png`, { transparent: true, scale: 3 });
-  };
+  const handleDownloadSelectedDocs = async (selectedDocs, format, onProgress) => {
+    if (!selectedDocs || selectedDocs.length === 0) return;
+    if (selectedDocs.length === 1) {
+      await handleDownloadSingleDoc(selectedDocs[0], onProgress);
+      return;
+    }
 
-  const exportCardBack = () => {
-    const ref = userMode === 'student' ? hiddenCardBackRef : hiddenTeacherIdBackRef;
-    const rawName = (userMode === 'student' ? formData.studentName : formData.teacherFullName) || 'Card';
-    const safeName = rawName.replace(/[^a-z0-9_-]+/gi, '_');
-    exportSingle(ref, `${safeName}_ID_Back_300DPI.png`, { transparent: true, scale: 3 });
-  };
-
-  const exportCardPrintZip = async () => {
     setIsGenerating(true);
     try {
+      const total = selectedDocs.length;
+
+      if (format === 'individual') {
+        for (let i = 0; i < total; i += 1) {
+          const doc = selectedDocs[i];
+          onProgress?.({ current: i + 1, total, label: `Downloading ${doc.title}...` });
+          const blob = await captureDocumentBlob(doc);
+          saveAs(blob, doc.filename);
+          if (i < total - 1) {
+            await new Promise((resolve) => setTimeout(resolve, 180));
+          }
+        }
+        showToast(`Downloaded ${total} PNG files`);
+        return;
+      }
+
       const zip = new JSZip();
-      const captureCard = async (ref, name) => {
-        if (!ref.current) return null;
-        const canvas = await html2canvas(ref.current, {
-          backgroundColor: null,
-          scale: 3,
-          useCORS: true,
-          allowTaint: false,
-          logging: false,
-        });
-        return { name, data: canvas.toDataURL('image/png').split(',')[1] };
-      };
+      for (let i = 0; i < total; i += 1) {
+        const doc = selectedDocs[i];
+        onProgress?.({ current: i + 1, total, label: `Rendering ${doc.title}...` });
+        const blob = await captureDocumentBlob(doc);
+        zip.file(doc.filename, blob);
+      }
 
-      const frontRef = userMode === 'student' ? hiddenCardFrontRef : hiddenTeacherIdFrontRef;
-      const backRef = userMode === 'student' ? hiddenCardBackRef : hiddenTeacherIdBackRef;
-      const rawName = (userMode === 'student' ? formData.studentName : formData.teacherFullName) || 'Card';
-      const safeName = rawName.replace(/[^a-z0-9_-]+/gi, '_');
-
-      const captures = await Promise.all([
-        captureCard(frontRef, `${safeName}_ID_Front_300DPI.png`),
-        captureCard(backRef, `${safeName}_ID_Back_300DPI.png`),
-      ]);
-
-      captures.forEach((img) => {
-        if (img) zip.file(img.name, img.data, { base64: true });
-      });
-
+      onProgress?.({ current: total, total, label: 'Packaging ZIP archive...' });
       const content = await zip.generateAsync({ type: 'blob' });
-      saveAs(content, `${safeName}_ID_Card_PrintPack.zip`);
-      setIsGenerating(false);
-    } catch (err) {
-      console.error(err);
-      alert(
-        'ZIP export was blocked by a remote image host without CORS headers. Use "Print Studio" to print/save PDF, or use a CORS-enabled image URL / local upload.'
-      );
+      const rolePrefix = userMode === 'student' ? 'Student' : 'Faculty';
+      const allSelected = total === downloadDocuments.length;
+      const onlyIdCards = selectedDocs.every((doc) => doc.category === 'id-card');
+      const packSuffix = allSelected
+        ? 'All_Documents'
+        : onlyIdCards
+          ? 'ID_Card_Pack'
+          : 'Selected_Documents';
+
+      saveAs(content, `${safePersonName}_${rolePrefix}_${packSuffix}.zip`);
+      showToast(`Downloaded ${total} files as ZIP`);
+    } finally {
       setIsGenerating(false);
     }
   };
@@ -501,9 +669,6 @@ const App = () => {
   };
 
   const handlePanEnd = () => setIsPanning(false);
-
-  const cardDims = getCardPixelDimensions(cardDesign);
-  const vertical = isVerticalCard(cardDesign);
 
   return (
     <>
@@ -591,14 +756,29 @@ const App = () => {
               + Queue{printQueue.length > 0 ? ` (${printQueue.length})` : ''}
             </Button>
 
-            <Button size="sm" variant="flat" className="hidden xl:inline-flex" onClick={exportCardFront} isLoading={isGenerating}>
-              Front PNG
-            </Button>
-            <Button size="sm" variant="flat" className="hidden xl:inline-flex" onClick={exportCardBack} isLoading={isGenerating}>
-              Back PNG
-            </Button>
-            <Button size="sm" variant="flat" color="success" onClick={exportCardPrintZip} isLoading={isGenerating}>
-              ZIP
+            <Button
+              size="sm"
+              variant="flat"
+              color="success"
+              className="font-semibold"
+              onPress={() => setIsDownloadModalOpen(true)}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="w-4 h-4"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
+                />
+              </svg>
+              Download
             </Button>
 
             <Divider orientation="vertical" className="h-7" />
@@ -732,8 +912,15 @@ const App = () => {
               </Tabs>
 
               {activeCanvas === 'main' && (
-                <Button size="sm" color="primary" variant="flat" onClick={() => exportStitched(true)} isLoading={isGenerating}>
-                  Export Stitched
+                <Button
+                  size="sm"
+                  color="primary"
+                  variant="flat"
+                  title="Download all 3 visible documents combined into one wide PNG"
+                  onPress={() => exportStitched(true)}
+                  isLoading={isGenerating}
+                >
+                  Combined PNG
                 </Button>
               )}
             </div>
@@ -1005,10 +1192,21 @@ const App = () => {
         currentDesign={cardDesign}
         currentRole={userMode}
         printQueue={printQueue}
-        onExportFrontPng={exportCardFront}
-        onExportBackPng={exportCardBack}
-        onExportPrintZip={exportCardPrintZip}
-        isGenerating={isGenerating}
+        onOpenDownloadModal={() => {
+          setIsPrintModalOpen(false);
+          setIsDownloadModalOpen(true);
+        }}
+      />
+
+      {/* Unified Selective / All-Files Download Modal */}
+      <DownloadModal
+        isOpen={isDownloadModalOpen}
+        onClose={() => setIsDownloadModalOpen(false)}
+        userMode={userMode}
+        personName={rawPersonName}
+        documents={downloadDocuments}
+        onDownloadSelected={handleDownloadSelectedDocs}
+        onDownloadSingle={handleDownloadSingleDoc}
       />
     </>
   );
