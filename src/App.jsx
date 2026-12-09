@@ -22,6 +22,7 @@ import TranscriptTemplate from './components/TranscriptTemplate';
 import ScheduleTemplate from './components/ScheduleTemplate';
 import AdmissionLetterTemplate from './components/AdmissionLetterTemplate';
 import EnrollmentCertificateTemplate from './components/EnrollmentCertificateTemplate';
+import ProofOfEnrollmentTemplate from './components/ProofOfEnrollmentTemplate';
 import StudentCardFrontTemplate from './components/StudentCardFrontTemplate';
 import StudentCardBackTemplate from './components/StudentCardBackTemplate';
 import TeacherIdFrontTemplate from './components/TeacherIdFrontTemplate';
@@ -67,6 +68,7 @@ const App = () => {
   const scheduleRef = useRef(null);
   const admissionRef = useRef(null);
   const enrollmentRef = useRef(null);
+  const proofOfEnrollmentRef = useRef(null);
   const containerRef = useRef(null);
 
   // Hidden off-screen export refs
@@ -75,6 +77,7 @@ const App = () => {
   const hiddenScheduleRef = useRef(null);
   const hiddenAdmissionRef = useRef(null);
   const hiddenEnrollmentRef = useRef(null);
+  const hiddenProofOfEnrollmentRef = useRef(null);
   const hiddenCardFrontRef = useRef(null);
   const hiddenCardBackRef = useRef(null);
   const cardFrontRef = useRef(null);
@@ -139,7 +142,7 @@ const App = () => {
       const fit = Math.min(availW / contentW, availH / contentH, 0.72);
       return Math.max(0.28, Number(fit.toFixed(2)));
     }
-    const contentW = 1680;
+    const contentW = 2640;
     const contentH = 1040;
     const fit = Math.min(availW / contentW, availH / contentH, 0.78);
     return Math.max(0.3, Number(fit.toFixed(2)));
@@ -168,6 +171,12 @@ const App = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handlePatchFormData = (patchOrUpdater) => {
+    setFormData((prev) =>
+      typeof patchOrUpdater === 'function' ? patchOrUpdater(prev) : { ...prev, ...patchOrUpdater }
+    );
   };
 
   const readImageFile = (file, onLoaded) => {
@@ -384,63 +393,75 @@ const App = () => {
         },
         {
           id: 'tuition-statement',
-          title: 'Tuition Statement',
+          title: 'Sample Tuition Statement',
           category: 'academic',
-          categoryLabel: 'Academic Documents',
-          description: 'Billing summary & tuition receipt • Full-page PNG',
-          filename: `${safePersonName}_Tuition_Statement.png`,
-          badge: 'PNG',
+          categoryLabel: 'Academic Documents (Sample)',
+          description: 'Watermarked mock billing summary • Full-page PNG',
+          filename: `${safePersonName}_Sample_Tuition_Statement.png`,
+          badge: 'SAMPLE',
           transparent: false,
           scale: 2,
           ref: hiddenTuitionRef,
         },
         {
           id: 'official-transcript',
-          title: 'Official Transcript',
+          title: 'Sample Transcript',
           category: 'academic',
-          categoryLabel: 'Academic Documents',
-          description: 'Academic record & GPA summary • Full-page PNG',
-          filename: `${safePersonName}_Official_Transcript.png`,
-          badge: 'PNG',
+          categoryLabel: 'Academic Documents (Sample)',
+          description: 'Watermarked mock academic record & GPA • Full-page PNG',
+          filename: `${safePersonName}_Sample_Transcript.png`,
+          badge: 'SAMPLE',
           transparent: false,
           scale: 2,
           ref: hiddenTranscriptRef,
         },
         {
           id: 'course-schedule',
-          title: 'Course Schedule',
+          title: 'Sample Course Schedule',
           category: 'academic',
-          categoryLabel: 'Academic Documents',
-          description: 'Current term class timetable • Full-page PNG',
-          filename: `${safePersonName}_Course_Schedule.png`,
-          badge: 'PNG',
+          categoryLabel: 'Academic Documents (Sample)',
+          description: 'Watermarked mock class timetable • Full-page PNG',
+          filename: `${safePersonName}_Sample_Course_Schedule.png`,
+          badge: 'SAMPLE',
           transparent: false,
           scale: 2,
           ref: hiddenScheduleRef,
         },
         {
           id: 'admission-letter',
-          title: 'Admission Letter',
+          title: 'Sample Admission Letter',
           category: 'letters',
-          categoryLabel: 'Letters & Certificates',
-          description: 'Official university acceptance letter • Full-page PNG',
-          filename: `${safePersonName}_Admission_Letter.png`,
-          badge: 'PNG',
+          categoryLabel: 'Letters & Certificates (Sample)',
+          description: 'Watermarked mock acceptance letter • Full-page PNG',
+          filename: `${safePersonName}_Sample_Admission_Letter.png`,
+          badge: 'SAMPLE',
           transparent: false,
           scale: 2,
           ref: hiddenAdmissionRef,
         },
         {
           id: 'enrollment-cert',
-          title: 'Enrollment Certificate',
+          title: 'Sample Enrollment Certificate',
           category: 'letters',
-          categoryLabel: 'Letters & Certificates',
-          description: 'Verification of active student enrollment • Full-page PNG',
-          filename: `${safePersonName}_Enrollment_Certificate.png`,
-          badge: 'PNG',
+          categoryLabel: 'Letters & Certificates (Sample)',
+          description: 'Watermarked mock enrollment fixture • Full-page PNG',
+          filename: `${safePersonName}_Sample_Enrollment_Certificate.png`,
+          badge: 'SAMPLE',
           transparent: false,
           scale: 2,
           ref: hiddenEnrollmentRef,
+        },
+        {
+          id: 'proof-of-enrollment',
+          title: 'Sample Proof of Enrollment',
+          category: 'letters',
+          categoryLabel: 'Letters & Certificates (Sample)',
+          description: 'Verification summary: name, institution, academic year, term, issue & expiry • Full-page PNG',
+          filename: `${safePersonName}_Sample_Proof_of_Enrollment.png`,
+          badge: 'SAMPLE',
+          transparent: false,
+          scale: 2,
+          ref: hiddenProofOfEnrollmentRef,
         },
       ];
     }
@@ -472,36 +493,36 @@ const App = () => {
       },
       {
         id: 'teaching-certificate',
-        title: 'Teaching Certificate',
+        title: 'Sample Teaching Certificate',
         category: 'faculty-docs',
-        categoryLabel: 'Faculty Documents',
-        description: 'Official teaching credential • Full-page PNG',
-        filename: `${safePersonName}_Teaching_Certificate.png`,
-        badge: 'PNG',
+        categoryLabel: 'Faculty Documents (Sample)',
+        description: 'Watermarked mock teaching fixture • Full-page PNG',
+        filename: `${safePersonName}_Sample_Teaching_Certificate.png`,
+        badge: 'SAMPLE',
         transparent: false,
         scale: 2,
         ref: hiddenTeachingCertRef,
       },
       {
         id: 'employment-letter',
-        title: 'Employment Letter',
+        title: 'Sample Employment Letter',
         category: 'faculty-docs',
-        categoryLabel: 'Faculty Documents',
-        description: 'Faculty employment verification letter • Full-page PNG',
-        filename: `${safePersonName}_Employment_Letter.png`,
-        badge: 'PNG',
+        categoryLabel: 'Faculty Documents (Sample)',
+        description: 'Watermarked mock employment letter • Full-page PNG',
+        filename: `${safePersonName}_Sample_Employment_Letter.png`,
+        badge: 'SAMPLE',
         transparent: false,
         scale: 2,
         ref: hiddenEmploymentLetterRef,
       },
       {
         id: 'salary-statement',
-        title: 'Salary Statement',
+        title: 'Sample Salary Statement',
         category: 'faculty-docs',
-        categoryLabel: 'Faculty Documents',
-        description: 'Monthly compensation & payslip • Full-page PNG',
-        filename: `${safePersonName}_Salary_Statement.png`,
-        badge: 'PNG',
+        categoryLabel: 'Faculty Documents (Sample)',
+        description: 'Watermarked mock payroll fixture • Full-page PNG',
+        filename: `${safePersonName}_Sample_Salary_Statement.png`,
+        badge: 'SAMPLE',
         transparent: false,
         scale: 2,
         ref: hiddenSalaryStatementRef,
@@ -682,8 +703,8 @@ const App = () => {
                 ID
               </div>
               <div className="leading-tight hidden sm:block">
-                <div className="text-xs font-extrabold tracking-tight text-foreground">ID Card Studio</div>
-                <div className="text-[10px] text-foreground/55">School &amp; University Printer</div>
+                <div className="text-xs font-extrabold tracking-tight text-foreground">Sample Doc Studio</div>
+                <div className="text-[10px] text-foreground/55">Watermarked Test Fixtures</div>
               </div>
             </div>
 
@@ -800,6 +821,10 @@ const App = () => {
           <CardDesignerSidebar
             formData={formData}
             userMode={userMode}
+            activeCanvas={activeCanvas}
+            onSwitchCanvas={handleCanvasChange}
+            onPatchFormData={handlePatchFormData}
+            onShowToast={showToast}
             cardDesign={cardDesign}
             onUpdateDesign={updateCardDesign}
             onResetDesign={resetCardDesign}
@@ -853,6 +878,9 @@ const App = () => {
             </div>
             <div style={{ backgroundColor: 'white', width: '800px', minHeight: '1000px' }}>
               <EnrollmentCertificateTemplate ref={hiddenEnrollmentRef} data={formData} />
+            </div>
+            <div style={{ backgroundColor: 'white', width: '800px', minHeight: '1000px' }}>
+              <ProofOfEnrollmentTemplate ref={hiddenProofOfEnrollmentRef} data={formData} />
             </div>
 
             {/* Student ID Card — matches exact dynamic widthPx & heightPx */}
@@ -1165,6 +1193,15 @@ const App = () => {
                           </div>
                           <div className="shadow-2xl transition-shadow hover:shadow-blue-500/20">
                             <EnrollmentCertificateTemplate ref={enrollmentRef} data={formData} />
+                          </div>
+                        </motion.div>
+
+                        <motion.div drag dragMomentum={false} className="relative group document-card">
+                          <div className="absolute -top-8 left-0 bg-zinc-800 text-white px-3 py-1 rounded-t text-sm doc-label shadow-lg">
+                            Proof of Enrollment
+                          </div>
+                          <div className="shadow-2xl transition-shadow hover:shadow-blue-500/20">
+                            <ProofOfEnrollmentTemplate ref={proofOfEnrollmentRef} data={formData} />
                           </div>
                         </motion.div>
                       </>

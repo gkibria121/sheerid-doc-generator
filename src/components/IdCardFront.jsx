@@ -11,6 +11,8 @@ import {
 } from '../utils/cardDesignConfig';
 import CardBarcode from './CardBarcode';
 import SmartImage from './SmartImage';
+import SampleWatermark from './SampleWatermark';
+import { formatCalendarDate } from '../utils/dateUtils';
 
 const LanyardSlot = ({ widthPx }) => (
   <div
@@ -143,8 +145,10 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
   const subtitle = isTeacher
     ? data.idCardSubtitle || 'FACULTY & STAFF ID CARD'
     : data.cardSubtitle || 'STUDENT IDENTIFICATION CARD';
-  const issueDate = isTeacher ? data.idIssueDate || data.cardIssueDate : data.cardIssueDate;
-  const validDate = isTeacher ? data.idValidDate || data.cardValidDate : data.cardValidDate;
+  const rawIssueDate = isTeacher ? data.idIssueDate || data.cardIssueDate : data.cardIssueDate;
+  const rawValidDate = isTeacher ? data.idValidDate || data.cardValidDate : data.cardValidDate;
+  const issueDate = formatCalendarDate(rawIssueDate, data.dateFormat || 'us');
+  const validDate = formatCalendarDate(rawValidDate, data.dateFormat || 'us');
 
   const primaryFieldLabel = isTeacher ? 'DEPARTMENT' : 'FACULTY / SCHOOL';
   const primaryFieldValue = isTeacher ? data.department : data.college;
@@ -184,27 +188,31 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
       />
     ) : null;
 
-  const watermarkLayer =
-    design.showLogoWatermark && (data.universityLogo || logoFallback) ? (
-      <SmartImage
-        src={data.universityLogo}
-        fallbackSrc={logoFallback}
-        alt=""
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          right: vertical ? '50%' : `${Math.round(18 * u)}px`,
-          bottom: vertical ? `${Math.round(70 * u)}px` : `${Math.round(52 * u)}px`,
-          transform: vertical ? 'translateX(50%)' : 'none',
-          width: `${Math.round(190 * u)}px`,
-          height: `${Math.round(190 * u)}px`,
-          objectFit: 'contain',
-          opacity: palette.isDark ? 0.06 : 0.055,
-          zIndex: 1,
-          pointerEvents: 'none',
-        }}
-      />
-    ) : null;
+  const watermarkLayer = (
+    <>
+      {design.showLogoWatermark && (data.universityLogo || logoFallback) ? (
+        <SmartImage
+          src={data.universityLogo}
+          fallbackSrc={logoFallback}
+          alt=""
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            right: vertical ? '50%' : `${Math.round(18 * u)}px`,
+            bottom: vertical ? `${Math.round(70 * u)}px` : `${Math.round(52 * u)}px`,
+            transform: vertical ? 'translateX(50%)' : 'none',
+            width: `${Math.round(190 * u)}px`,
+            height: `${Math.round(190 * u)}px`,
+            objectFit: 'contain',
+            opacity: palette.isDark ? 0.06 : 0.055,
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+      ) : null}
+      <SampleWatermark compact />
+    </>
+  );
 
   const renderField = (label, value, emphasis = false, centered = false) => (
     <div style={{ textAlign: centered ? 'center' : 'left', minWidth: 0 }}>

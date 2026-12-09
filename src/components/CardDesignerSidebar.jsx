@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Divider, Input, ScrollShadow } from '@heroui/react';
+import DocumentEditorPanel from './DocumentEditorPanel';
+import VerificationPanel from './VerificationPanel';
+import { toIsoDateString } from '../utils/dateUtils';
 import {
   BACKGROUND_GRADIENT_PRESETS,
   BACKGROUND_PATTERNS,
@@ -83,6 +86,10 @@ const VariantThumbnail = ({ variantId, accent, vertical }) => {
 const CardDesignerSidebar = ({
   formData,
   userMode,
+  activeCanvas,
+  onSwitchCanvas,
+  onPatchFormData,
+  onShowToast,
   cardDesign,
   onUpdateDesign,
   onResetDesign,
@@ -112,6 +119,14 @@ const CardDesignerSidebar = ({
 }) => {
   const [sidebarTab, setSidebarTab] = useState('design');
   const [presetName, setPresetName] = useState('');
+
+  // Auto-open the Docs & Letters editor when viewing academic docs or letters,
+  // but keep the verification panel open if the user is actively using it.
+  useEffect(() => {
+    if (activeCanvas === 'main' || activeCanvas === 'extra') {
+      setSidebarTab((prev) => (prev === 'verify' ? prev : 'docs'));
+    }
+  }, [activeCanvas]);
 
   const dims = getCardPixelDimensions(cardDesign);
   const vertical = isVerticalCard(cardDesign);
@@ -176,13 +191,15 @@ const CardDesignerSidebar = ({
       <div className="px-3 pt-3 pb-2 border-b border-divider">
         <div
           role="tablist"
-          aria-label="ID Card Designer Panels"
-          className="grid grid-cols-4 gap-1 bg-content2 p-1 rounded-lg"
+          aria-label="Document & Card Editor Panels"
+          className="grid grid-cols-6 gap-1 bg-content2 p-1 rounded-lg"
         >
           {[
             { id: 'design', label: 'Design' },
             { id: 'background', label: 'Style' },
-            { id: 'info', label: 'Card Info' },
+            { id: 'info', label: 'Info' },
+            { id: 'docs', label: 'Docs' },
+            { id: 'verify', label: 'Verify' },
             { id: 'queue', label: 'Print', badge: printQueue.length },
           ].map((tab) => {
             const active = sidebarTab === tab.id;
@@ -193,13 +210,13 @@ const CardDesignerSidebar = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSidebarTab(tab.id)}
-                className={`h-8 rounded-md text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${
+                className={`h-8 rounded-md text-[11px] font-semibold transition-colors flex items-center justify-center gap-1 px-1 ${
                   active ? 'bg-primary text-white shadow-sm' : 'text-foreground/70 hover:text-foreground hover:bg-content1/50'
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.badge > 0 && (
-                  <span className={`px-1.5 rounded-full text-[10px] font-bold ${active ? 'bg-white/25 text-white' : 'bg-primary text-white'}`}>
+                  <span className={`px-1 rounded-full text-[9px] font-bold ${active ? 'bg-white/25 text-white' : 'bg-primary text-white'}`}>
                     {tab.badge}
                   </span>
                 )}
@@ -1137,24 +1154,32 @@ const CardDesignerSidebar = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <Input
-                label="Issue Date"
-                name={userMode === 'student' ? 'cardIssueDate' : 'idIssueDate'}
-                value={(userMode === 'student' ? formData.cardIssueDate : formData.idIssueDate) || ''}
-                onChange={onInputChange}
-                variant="bordered"
-                labelPlacement="outside"
-                size="sm"
-              />
-              <Input
-                label="Valid Until"
-                name={userMode === 'student' ? 'cardValidDate' : 'idValidDate'}
-                value={(userMode === 'student' ? formData.cardValidDate : formData.idValidDate) || ''}
-                onChange={onInputChange}
-                variant="bordered"
-                labelPlacement="outside"
-                size="sm"
-              />
+              <div className="flex flex-col gap-1">
+                <label htmlFor="card-issue-date-input" className="text-xs font-medium text-foreground">
+                  Issue Date
+                </label>
+                <input
+                  id="card-issue-date-input"
+                  type="date"
+                  name={userMode === 'student' ? 'cardIssueDate' : 'idIssueDate'}
+                  value={toIsoDateString(userMode === 'student' ? formData.cardIssueDate : formData.idIssueDate)}
+                  onChange={onInputChange}
+                  className="w-full h-8 px-2 rounded-lg border border-divider bg-content2/40 text-xs font-mono text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="card-valid-date-input" className="text-xs font-medium text-foreground">
+                  Valid Until
+                </label>
+                <input
+                  id="card-valid-date-input"
+                  type="date"
+                  name={userMode === 'student' ? 'cardValidDate' : 'idValidDate'}
+                  value={toIsoDateString(userMode === 'student' ? formData.cardValidDate : formData.idValidDate)}
+                  onChange={onInputChange}
+                  className="w-full h-8 px-2 rounded-lg border border-divider bg-content2/40 text-xs font-mono text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                />
+              </div>
             </div>
 
             <Divider />
@@ -1193,7 +1218,32 @@ const CardDesignerSidebar = ({
           </div>
         )}
 
-        {/* ================= TAB 4: PRINT QUEUE & SCHOOL PRESETS ================= */}
+        {/* ================= TAB 4: ACADEMIC DOCS & LETTERS EDITOR ================= */}
+        {sidebarTab === 'docs' && (
+          <DocumentEditorPanel
+            formData={formData}
+            userMode={userMode}
+            activeCanvas={activeCanvas}
+            onSwitchCanvas={onSwitchCanvas}
+            onPatchFormData={onPatchFormData}
+            onShowToast={onShowToast}
+          />
+        )}
+
+        {/* ================= TAB 5: VERIFICATION READINESS ================= */}
+        {sidebarTab === 'verify' && (
+          <VerificationPanel
+            formData={formData}
+            userMode={userMode}
+            onPatchFormData={onPatchFormData}
+            onShowToast={onShowToast}
+            onLogoUpload={onLogoUpload}
+            onClearLogo={onClearLogo}
+            onSwitchCanvas={onSwitchCanvas}
+          />
+        )}
+
+        {/* ================= TAB 6: PRINT QUEUE & SCHOOL PRESETS ================= */}
         {sidebarTab === 'queue' && (
           <div className="flex flex-col gap-4">
             {/* Batch Print Queue */}

@@ -1,34 +1,46 @@
 import { faker } from '@faker-js/faker';
+import {
+  addCalendarDays,
+  addCalendarYears,
+  buildFacultyDatePreset,
+  buildSemesterDatePreset,
+  deriveAcademicYearRange,
+  getTodayIso,
+  toIsoDateString,
+  toIsoYearMonthString,
+} from './dateUtils.js';
 
 const FALLBACK_CONFIG = {
   institutions: [
     {
       id: 'westbrook-uni',
-      name: 'Westbrook University',
+      name: 'Westbrook University (Sample)',
       abbr: 'WBU',
-      city: 'Madison',
+      city: 'Mapleton',
       state: 'WI',
-      zip: '53706',
-      address: '1420 Westbrook Pkwy, Madison, WI 53706',
-      domain: 'westbrook.edu',
+      zip: '53000',
+      address: '1420 Westbrook Pkwy, Mapleton, WI 53000 (Fictional Test Address)',
+      domain: 'westbrook.example.edu',
       logoUrl: '/assets/logos/westbrook.svg',
       backgroundImageUrl: null,
       accentColor: '#1d4ed8',
       secondaryColor: '#0ea5e9',
-      cardSubtitle: 'STUDENT IDENTIFICATION CARD',
-      facultyCardSubtitle: 'FACULTY & STAFF ID CARD',
+      cardSubtitle: 'SAMPLE STUDENT TEST CARD',
+      facultyCardSubtitle: 'SAMPLE FACULTY TEST CARD',
       cardNotice:
-        'This card is the property of Westbrook University and must be surrendered upon request. If found, please return to the Campus Card Office.',
+        'SAMPLE TEST FIXTURE — Fictional institution card for UI/layout testing only. Not a valid identification credential.',
       facultyCardNotice:
-        'This identification card is the property of Westbrook University. Faculty members must carry this badge on campus. If found, return to Human Resources.',
-      emergencyContact: 'Campus Safety: (608) 555-0140 | Card Office: (608) 555-0192',
-      facultyEmergencyContact: 'Campus Safety: (608) 555-0140 | HR Office: (608) 555-0188',
+        'SAMPLE TEST FIXTURE — Fictional faculty card for UI/layout testing only. Not a valid identification credential.',
+      emergencyContact: 'Test Safety Desk: (555) 014-0140 | Card Office: (555) 014-0192',
+      facultyEmergencyContact: 'Test Safety Desk: (555) 014-0140 | HR Desk: (555) 014-0188',
+      hrPhone: '(555) 014-0188',
+      payrollPhone: '(555) 014-0189',
       officials: {
-        dean: 'Dr. Eleanor Vance, PhD',
-        registrar: 'Marcus Sterling',
-        hr: 'Patricia Alvarez',
-        principal: 'Dr. Arthur Pendelton',
-        provost: 'Dr. Hannah Cho',
+        dean: 'Dr. Eleanor Vance (Sample)',
+        registrar: 'Marcus Sterling (Sample)',
+        hr: 'Patricia Alvarez (Sample)',
+        principal: 'Dr. Arthur Pendelton (Sample)',
+        provost: 'Dr. Hannah Cho (Sample)',
       },
       tuition: {
         base: 9650,
@@ -68,12 +80,35 @@ const FALLBACK_CONFIG = {
   ],
 };
 
-const formatDate = (date) =>
-  date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
+const formatCurrencyUsd = (amount) =>
+  Number(amount || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+export const buildTuitionSummary = (baseAmount, differentialAmount, feesInput = {}) => {
+  const baseNum = Math.max(0, Number(baseAmount) || 0);
+  const diffNum = Math.max(0, Number(differentialAmount) || 0);
+  const fees = {
+    studentService: 340,
+    computerService: 210,
+    library: 150,
+    medical: 95,
+    other: 680,
+    intlOps: 75,
+    insurance: 1650,
+    ...feesInput,
+  };
+  const totalFees = Object.values(fees).reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0) + diffNum;
+  const totalNum = baseNum + totalFees;
+
+  return {
+    baseAmount: baseNum,
+    differentialAmount: diffNum,
+    base: formatCurrencyUsd(baseNum),
+    differential: formatCurrencyUsd(diffNum),
+    fees,
+    totalAmount: totalNum,
+    total: formatCurrencyUsd(totalNum),
+  };
+};
 
 const pickRandom = (arr, excludeValue, getKey = (x) => x) => {
   if (!Array.isArray(arr) || arr.length === 0) return null;
@@ -171,14 +206,13 @@ export const normalizeConfig = (raw) => {
 };
 
 /**
- * Build complete student data + optional card design patch from configurable JSON.
+ * Build complete student fixture data + optional card design patch from configurable JSON.
  */
 export const generateStudentFromConfig = (rawConfig, options = {}) => {
   const config = normalizeConfig(rawConfig);
   const inst = pickRandom(config.institutions, options.excludeInstitutionName, (x) => x.name) || FALLBACK_CONFIG.institutions[0];
   const studentRecord = pickRandom(config.students, options.excludeStudentName, (x) => x.studentName);
 
-  // Match program by student's majorPrefix or name, otherwise pick random program
   const programObj =
     config.programs.find(
       (p) =>
@@ -188,20 +222,22 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     pickRandom(config.programs) ||
     FALLBACK_CONFIG.programs[0];
 
-  const statementDateObj = faker.date.past({ years: 0.4 });
-  const dueDateObj = new Date(statementDateObj);
-  dueDateObj.setDate(dueDateObj.getDate() + 21);
-  const issueDateObj = faker.date.recent({ days: 5 });
+  const today = getTodayIso();
+  const semesterDefaults = buildSemesterDatePreset(today);
 
-  const admissionDateObj = new Date();
-  admissionDateObj.setFullYear(admissionDateObj.getFullYear() - faker.number.int({ min: 1, max: 2 }));
-  admissionDateObj.setMonth(7);
-  admissionDateObj.setDate(18);
-
-  const cardIssueObj = new Date(admissionDateObj);
-  cardIssueObj.setDate(cardIssueObj.getDate() + 14);
-  const cardValidObj = new Date(cardIssueObj);
-  cardValidObj.setFullYear(cardValidObj.getFullYear() + 4);
+  const statementDate = toIsoDateString(studentRecord?.statementDate) || semesterDefaults.statementDate;
+  const dueDate = toIsoDateString(studentRecord?.dueDate) || addCalendarDays(statementDate, 21);
+  const issueDate = toIsoDateString(studentRecord?.issueDate) || semesterDefaults.issueDate;
+  const admissionDate = toIsoDateString(studentRecord?.admissionDate) || semesterDefaults.admissionDate;
+  const cardIssueDate = toIsoDateString(studentRecord?.cardIssueDate) || semesterDefaults.cardIssueDate;
+  const cardValidDate = toIsoDateString(studentRecord?.cardValidDate) || addCalendarYears(cardIssueDate, 4);
+  const commencementMonth =
+    toIsoYearMonthString(studentRecord?.commencementMonth) || semesterDefaults.commencementMonth;
+  const anticipatedGraduation =
+    toIsoYearMonthString(studentRecord?.anticipatedGraduation) || semesterDefaults.anticipatedGraduation;
+  const term = studentRecord?.term || semesterDefaults.term;
+  const currentAcademicYear =
+    studentRecord?.currentAcademicYear || deriveAcademicYearRange(term, today);
 
   const currentCourses = Array.isArray(studentRecord?.courses?.current)
     ? studentRecord.courses.current
@@ -218,62 +254,53 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
   const cumPoints = prevPoints + currentStats.qualityPoints + nextStats.qualityPoints;
   const cumGpa = cumAttempted > 0 ? (cumPoints / cumAttempted).toFixed(2) : '3.85';
 
-  const baseTuition = Number(inst.tuition?.base) || faker.number.int({ min: 9400, max: 9800 });
+  const baseTuition = Number(inst.tuition?.base) || 9650;
   const diffTuition = Number(programObj.differentialTuition) || 950;
-  const fees = {
-    studentService: 340,
-    computerService: 210,
-    library: 150,
-    medical: 95,
-    other: 680,
-    intlOps: 75,
-    insurance: 1650,
-    ...(inst.tuition?.fees || {}),
-  };
-  const totalFees = Object.values(fees).reduce((a, b) => a + Number(b || 0), 0) + diffTuition;
-  const totalCharges = baseTuition + totalFees;
+  const tuition = buildTuitionSummary(baseTuition, diffTuition, inst.tuition?.fees || {});
 
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
-  const streetAddress = studentRecord?.address || faker.location.streetAddress();
-  const fullStudentAddress = streetAddress.includes(',')
-    ? `${streetAddress}, ${inst.city || 'Madison'}, ${inst.state || 'WI'} ${inst.zip || ''}`.trim()
-    : `${streetAddress}, ${inst.city || 'Madison'}, ${inst.state || 'WI'} ${inst.zip || ''}`.trim();
+  const streetAddress = studentRecord?.address || '101 Placeholder Lane';
+  const fullStudentAddress = `${streetAddress}, ${inst.city || 'Mapleton'}, ${inst.state || 'WI'} ${inst.zip || '53000'}`.trim();
 
   const formData = {
     institutionId: inst.id,
     universityName: inst.name,
-    universityAbbr: inst.abbr || 'UNI',
-    universityLogo: inst.logoUrl || '/university-logo.png',
+    universityAbbr: inst.abbr || 'SMP',
+    universityDomain: inst.domain || 'sample.example.edu',
+    universityLogo: inst.logoUrl || '/assets/logos/westbrook.svg',
     universityLogoFallback: inst.fallbackLogoUrl || null,
     universityAddress:
-      inst.address || `${faker.number.int({ min: 100, max: 9999 })} University Blvd, ${inst.city || 'Madison'}, ${inst.state || 'WI'} ${inst.zip || '53706'}`,
-    studentName: studentRecord?.studentName || `${firstName} ${lastName}`,
-    studentID: studentRecord?.studentID || `${faker.string.numeric(6)}-${faker.string.numeric(4)}`,
-    passportNumber: studentRecord?.passportNumber || faker.string.alphanumeric(9).toUpperCase(),
+      inst.address || `1420 Sample Pkwy, ${inst.city || 'Mapleton'}, ${inst.state || 'WI'} ${inst.zip || '53000'}`,
+    studentName: studentRecord?.studentName || `${firstName} ${lastName} (Sample)`,
+    studentID: studentRecord?.studentID || `TEST-${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
+    passportNumber: studentRecord?.passportNumber || `SAMPLE-${faker.string.alphanumeric(5).toUpperCase()}`,
     address: studentRecord?.fullAddress || fullStudentAddress,
-    term: studentRecord?.term || 'Fall 2025',
-    nextTerm: studentRecord?.nextTerm || 'Spring 2026',
+    dateFormat: 'us',
+    currency: studentRecord?.currency || 'USD',
+    term,
+    currentAcademicYear,
+    nextTerm: studentRecord?.nextTerm || semesterDefaults.nextTerm,
     major: studentRecord?.major || programObj.name,
     program: studentRecord?.program || programObj.program,
     college: studentRecord?.college || programObj.college,
-    statementDate: studentRecord?.statementDate || formatDate(statementDateObj),
-    dueDate: studentRecord?.dueDate || formatDate(dueDateObj),
-    issueDate: studentRecord?.issueDate || formatDate(issueDateObj),
-    admissionDate: studentRecord?.admissionDate || formatDate(admissionDateObj),
+    academicStanding: studentRecord?.academicStanding || 'Good Standing',
+    enrollmentStatus: studentRecord?.enrollmentStatus || 'full-time',
+    customLetterNote: studentRecord?.customLetterNote || '',
+    statementDate,
+    dueDate,
+    issueDate,
+    admissionDate,
+    commencementMonth,
+    anticipatedGraduation,
     officials: {
-      dean: inst.officials?.dean || `${faker.person.lastName()}, ${faker.person.firstName()} (PhD)`,
-      registrar: inst.officials?.registrar || `${faker.person.lastName()}, ${faker.person.firstName()}`,
-      hr: inst.officials?.hr || `${faker.person.firstName()} ${faker.person.lastName()}`,
-      principal: inst.officials?.principal || `Dr. ${faker.person.firstName()} ${faker.person.lastName()}`,
-      provost: inst.officials?.provost || `Dr. ${faker.person.firstName()} ${faker.person.lastName()}`,
+      dean: inst.officials?.dean || 'Dr. Eleanor Vance (Sample)',
+      registrar: inst.officials?.registrar || 'Marcus Sterling (Sample)',
+      hr: inst.officials?.hr || 'Patricia Alvarez (Sample)',
+      principal: inst.officials?.principal || 'Dr. Arthur Pendelton (Sample)',
+      provost: inst.officials?.provost || 'Dr. Hannah Cho (Sample)',
     },
-    tuition: {
-      base: baseTuition.toLocaleString('en-US', { style: 'currency', currency: 'USD' }),
-      differential: diffTuition.toLocaleString('en-US', { style: 'currency', currency: 'USD' }),
-      fees,
-      total: totalCharges.toLocaleString('en-US', { style: 'currency', currency: 'USD' }),
-    },
+    tuition,
     courses: {
       current: currentCourses,
       next: nextCourses,
@@ -288,19 +315,19 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
         gpa: cumGpa,
       },
     },
-    // Student ID Card specific
-    cardSubtitle: studentRecord?.cardSubtitle || inst.cardSubtitle || 'STUDENT IDENTIFICATION CARD',
-    cardIssueDate: studentRecord?.cardIssueDate || formatDate(cardIssueObj),
-    cardValidDate: studentRecord?.cardValidDate || formatDate(cardValidObj),
+    cardSubtitle: studentRecord?.cardSubtitle || inst.cardSubtitle || 'SAMPLE STUDENT TEST CARD',
+    cardIssueDate,
+    cardValidDate,
     cardNotice:
       studentRecord?.cardNotice ||
       inst.cardNotice ||
-      `This card is the property of ${inst.name} and must be returned upon request.`,
+      'SAMPLE TEST FIXTURE — Fictional institution card for UI/layout testing only.',
     cardColor: inst.accentColor || '#1d4ed8',
-    academicYear: studentRecord?.academicYear || 'Class of 2028',
+    academicYear: studentRecord?.academicYear || semesterDefaults.academicYear,
     bloodGroup: studentRecord?.bloodGroup || 'O+',
-    emergencyContact: studentRecord?.emergencyContact || inst.emergencyContact || 'Campus Safety: (555) 123-4567',
-    studentPhoto: studentRecord?.photoUrl || null,
+    emergencyContact:
+      studentRecord?.emergencyContact || inst.emergencyContact || 'Test Safety Desk: (555) 014-0140',
+    studentPhoto: studentRecord?.photoUrl || '/assets/avatars/student-1.svg',
     studentPhotoFallback: studentRecord?.fallbackPhotoUrl || null,
   };
 
@@ -316,7 +343,7 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
 };
 
 /**
- * Build complete faculty/teacher data + optional card design patch from configurable JSON.
+ * Build complete faculty/teacher fixture data + optional card design patch from configurable JSON.
  */
 export const generateTeacherFromConfig = (rawConfig, options = {}) => {
   const config = normalizeConfig(rawConfig);
@@ -325,78 +352,95 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
 
   const firstName = facultyRecord?.teacherFirstName || faker.person.firstName();
   const lastName = facultyRecord?.teacherLastName || faker.person.lastName();
-  const title = facultyRecord?.teacherTitle || faker.helpers.arrayElement(['Dr.', 'Prof.', 'Mr.', 'Ms.']);
-  const fullName = facultyRecord?.teacherFullName || `${title} ${firstName} ${lastName}`;
+  const title = facultyRecord?.teacherTitle || faker.helpers.arrayElement(['Dr.', 'Prof.']);
+  const fullName = facultyRecord?.teacherFullName || `${title} ${firstName} ${lastName} (Sample)`;
 
-  const hireDateObj = faker.date.past({ years: 5 });
-  const idIssueObj = new Date(hireDateObj);
-  idIssueObj.setDate(idIssueObj.getDate() + 30);
-  const idValidObj = new Date(idIssueObj);
-  idValidObj.setFullYear(idValidObj.getFullYear() + 4);
-  const certDateObj = new Date(hireDateObj);
-  certDateObj.setMonth(certDateObj.getMonth() - 12);
-  const payStartObj = faker.date.recent({ days: 25 });
-  const payEndObj = new Date(payStartObj);
-  payEndObj.setDate(payEndObj.getDate() + 14);
+  const today = getTodayIso();
+  const facultyDefaults = buildFacultyDatePreset(today);
 
-  const baseSalary = Number(facultyRecord?.baseSalary) || faker.number.int({ min: 72000, max: 118000 });
-  const domain = inst.domain || `${inst.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}.edu`;
-  const streetAddress = facultyRecord?.address || faker.location.streetAddress();
-  const fullAddress = `${streetAddress}, ${inst.city || 'Madison'}, ${inst.state || 'WI'} ${inst.zip || ''}`.trim();
+  const letterDate = toIsoDateString(facultyRecord?.letterDate) || facultyDefaults.letterDate;
+  const hireDate = toIsoDateString(facultyRecord?.hireDate) || facultyDefaults.hireDate;
+  const certificationDate = toIsoDateString(facultyRecord?.certificationDate) || facultyDefaults.certificationDate;
+  const payPeriodStart = toIsoDateString(facultyRecord?.payPeriodStart) || facultyDefaults.payPeriodStart;
+  const payPeriodEnd = toIsoDateString(facultyRecord?.payPeriodEnd) || facultyDefaults.payPeriodEnd;
+  const idIssueDate = toIsoDateString(facultyRecord?.idIssueDate) || facultyDefaults.idIssueDate;
+  const idValidDate = toIsoDateString(facultyRecord?.idValidDate) || facultyDefaults.idValidDate;
+
+  const baseSalary = Number(facultyRecord?.baseSalary) || 84000;
+  const domain = inst.domain || 'sample.example.edu';
+  const streetAddress = facultyRecord?.address || '404 Test Faculty Court';
+  const fullAddress = `${streetAddress}, ${inst.city || 'Mapleton'}, ${inst.state || 'WI'} ${inst.zip || '53000'}`.trim();
+  const employeeID = facultyRecord?.employeeID || `FAC-TEST-${faker.string.numeric(4)}`;
+  const letterYear = letterDate.slice(0, 4);
 
   const formData = {
     institutionId: inst.id,
     universityName: inst.name,
-    universityCity: inst.city || 'Madison',
+    universityCity: inst.city || 'Mapleton',
     universityState: inst.state || 'WI',
-    universityAbbr: inst.abbr || 'UNI',
-    universityLogo: inst.logoUrl || '/university-logo.png',
+    universityAbbr: inst.abbr || 'SMP',
+    universityDomain: domain,
+    universityLogo: inst.logoUrl || '/assets/logos/westbrook.svg',
     universityLogoFallback: inst.fallbackLogoUrl || null,
     universityAddress:
-      inst.address || `${faker.number.int({ min: 100, max: 9999 })} University Dr, ${inst.city || 'Madison'}, ${inst.state || 'WI'}`,
+      inst.address || `1420 Sample Pkwy, ${inst.city || 'Mapleton'}, ${inst.state || 'WI'} ${inst.zip || '53000'}`,
+    hrPhone: inst.hrPhone || '(555) 010-4500',
+    payrollPhone: inst.payrollPhone || '(555) 010-4600',
+    hrEmail: `hr@${domain}`,
     teacherTitle: title,
     teacherName: `${lastName}, ${firstName}`,
     teacherFirstName: firstName,
     teacherLastName: lastName,
     teacherFullName: fullName,
-    employeeID: facultyRecord?.employeeID || `${inst.abbr || 'FAC'}-${faker.string.numeric(6)}`,
+    employeeID,
+    employmentRefNo:
+      facultyRecord?.employmentRefNo || `HR-SAMPLE-${letterYear}-${faker.string.numeric(4)}`,
+    certificateNo:
+      facultyRecord?.certificateNo || `TC-${employeeID}-${letterYear}`,
+    employmentStatus: facultyRecord?.employmentStatus || 'Full-time Faculty Member',
+    customLetterNote: facultyRecord?.customLetterNote || '',
     address: facultyRecord?.fullAddress || fullAddress,
-    office: facultyRecord?.office || `Academic Hall, Room ${faker.number.int({ min: 101, max: 420 })}`,
-    phone: facultyRecord?.phone || `(555) ${faker.string.numeric(3)}-${faker.string.numeric(4)}`,
+    office: facultyRecord?.office || 'Sample Hall, Room 210',
+    phone: facultyRecord?.phone || `(555) 010-${faker.string.numeric(4)}`,
     email: facultyRecord?.email || `${firstName.toLowerCase()}.${lastName.toLowerCase()}@${domain}`,
     department: facultyRecord?.department || 'Computer Science',
-    college: facultyRecord?.college || 'College of Engineering and Science',
+    college: facultyRecord?.college || 'College of Science and Engineering',
     position: facultyRecord?.position || 'Associate Professor',
     subjects:
       Array.isArray(facultyRecord?.subjects) && facultyRecord.subjects.length > 0
         ? facultyRecord.subjects
-        : ['Foundations of Computer Science', 'Software Engineering', 'Systems Design'],
-    hireDate: facultyRecord?.hireDate || formatDate(hireDateObj),
-    certificationDate: facultyRecord?.certificationDate || formatDate(certDateObj),
-    payPeriodStart: facultyRecord?.payPeriodStart || formatDate(payStartObj),
-    payPeriodEnd: facultyRecord?.payPeriodEnd || formatDate(payEndObj),
-    idIssueDate: facultyRecord?.idIssueDate || formatDate(idIssueObj),
-    idValidDate: facultyRecord?.idValidDate || formatDate(idValidObj),
-    idCardSubtitle: facultyRecord?.idCardSubtitle || inst.facultyCardSubtitle || 'FACULTY & STAFF ID CARD',
+        : ['Foundations of Computer Science', 'Software Engineering', 'UI Testing'],
+    dateFormat: 'us',
+    currency: facultyRecord?.currency || 'USD',
+    letterDate,
+    hireDate,
+    certificationDate,
+    payPeriodStart,
+    payPeriodEnd,
+    idIssueDate,
+    idValidDate,
+    idCardSubtitle: facultyRecord?.idCardSubtitle || inst.facultyCardSubtitle || 'SAMPLE FACULTY TEST CARD',
     cardNotice:
       facultyRecord?.cardNotice ||
       inst.facultyCardNotice ||
-      `This identification card is the property of ${inst.name} and must be returned upon request.`,
+      'SAMPLE TEST FIXTURE — Fictional faculty card for UI/layout testing only.',
     idColor: inst.accentColor || '#b91c1c',
-    academicYear: facultyRecord?.academicYear || 'Main Campus',
+    academicYear: facultyRecord?.academicYear || 'Main Campus (Sample)',
     bloodGroup: facultyRecord?.bloodGroup || 'O+',
     emergencyContact:
-      facultyRecord?.emergencyContact || inst.facultyEmergencyContact || 'Campus Safety: (555) 123-4567 | HR: (555) 123-4500',
+      facultyRecord?.emergencyContact ||
+      inst.facultyEmergencyContact ||
+      'Test Safety Desk: (555) 014-0140 | HR Desk: (555) 014-0188',
     baseSalary,
-    salaryFormatted: baseSalary.toLocaleString('en-US', { style: 'currency', currency: 'USD' }),
+    salaryFormatted: formatCurrencyUsd(baseSalary),
     officials: {
-      dean: inst.officials?.dean || `Dr. ${faker.person.firstName()} ${faker.person.lastName()}`,
-      hr: inst.officials?.hr || `${faker.person.firstName()} ${faker.person.lastName()}`,
-      principal: inst.officials?.principal || `Dr. ${faker.person.firstName()} ${faker.person.lastName()}`,
-      provost: inst.officials?.provost || `Dr. ${faker.person.firstName()} ${faker.person.lastName()}`,
-      registrar: inst.officials?.registrar || `${faker.person.firstName()} ${faker.person.lastName()}`,
+      dean: inst.officials?.dean || 'Dr. Eleanor Vance (Sample)',
+      hr: inst.officials?.hr || 'Patricia Alvarez (Sample)',
+      principal: inst.officials?.principal || 'Dr. Arthur Pendelton (Sample)',
+      provost: inst.officials?.provost || 'Dr. Hannah Cho (Sample)',
+      registrar: inst.officials?.registrar || 'Marcus Sterling (Sample)',
     },
-    teacherPhoto: facultyRecord?.photoUrl || null,
+    teacherPhoto: facultyRecord?.photoUrl || '/assets/avatars/faculty-1.svg',
     teacherPhotoFallback: facultyRecord?.fallbackPhotoUrl || null,
   };
 
@@ -411,6 +455,5 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
   return { formData, designPatch };
 };
 
-// Synchronous helpers kept for initial state before async JSON fetch finishes
 export const generateRandomData = (config) => generateStudentFromConfig(config || FALLBACK_CONFIG).formData;
 export const generateTeacherData = (config) => generateTeacherFromConfig(config || FALLBACK_CONFIG).formData;
