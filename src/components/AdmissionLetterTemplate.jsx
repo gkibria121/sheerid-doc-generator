@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import SmartImage from './SmartImage';
 
 const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
   return (
@@ -14,21 +15,25 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
     }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            {data.universityLogo ? (
-                <img src={data.universityLogo} alt="Logo" style={{ 
+            <SmartImage
+                src={data.universityLogo}
+                fallbackSrc={data.universityLogoFallback || null}
+                fallbackElement={
+                    <div style={{ 
+                        width: '80px', height: '80px', margin: '0 auto 15px', 
+                        backgroundColor: '#1a365d', borderRadius: '50%', 
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        color: 'white', fontWeight: 'bold', fontSize: '14px', lineHeight: 1.2
+                    }}>
+                        {data.universityAbbr || 'UNI'}<br/>SEAL
+                    </div>
+                }
+                alt="Logo"
+                style={{ 
                     width: '80px', height: '80px', margin: '0 auto 15px', 
                     objectFit: 'contain', display: 'block' 
-                }} />
-            ) : (
-                <div style={{ 
-                    width: '80px', height: '80px', margin: '0 auto 15px', 
-                    backgroundColor: '#1a365d', borderRadius: '50%', 
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'white', fontWeight: 'bold', fontSize: '14px', lineHeight: 1.2
-                }}>
-                    HU<br/>SEAL
-                </div>
-            )}
+                }}
+            />
             <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1a365d', margin: '0', textTransform: 'uppercase', letterSpacing: '2px' }}>
                 {data.universityName}
             </h1>

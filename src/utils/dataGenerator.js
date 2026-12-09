@@ -245,6 +245,7 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     universityName: inst.name,
     universityAbbr: inst.abbr || 'UNI',
     universityLogo: inst.logoUrl || '/university-logo.png',
+    universityLogoFallback: inst.fallbackLogoUrl || null,
     universityAddress:
       inst.address || `${faker.number.int({ min: 100, max: 9999 })} University Blvd, ${inst.city || 'Madison'}, ${inst.state || 'WI'} ${inst.zip || '53706'}`,
     studentName: studentRecord?.studentName || `${firstName} ${lastName}`,
@@ -300,6 +301,7 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     bloodGroup: studentRecord?.bloodGroup || 'O+',
     emergencyContact: studentRecord?.emergencyContact || inst.emergencyContact || 'Campus Safety: (555) 123-4567',
     studentPhoto: studentRecord?.photoUrl || null,
+    studentPhotoFallback: studentRecord?.fallbackPhotoUrl || null,
   };
 
   const designPatch = {
@@ -349,6 +351,7 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
     universityState: inst.state || 'WI',
     universityAbbr: inst.abbr || 'UNI',
     universityLogo: inst.logoUrl || '/university-logo.png',
+    universityLogoFallback: inst.fallbackLogoUrl || null,
     universityAddress:
       inst.address || `${faker.number.int({ min: 100, max: 9999 })} University Dr, ${inst.city || 'Madison'}, ${inst.state || 'WI'}`,
     teacherTitle: title,
@@ -394,6 +397,7 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
       registrar: inst.officials?.registrar || `${faker.person.firstName()} ${faker.person.lastName()}`,
     },
     teacherPhoto: facultyRecord?.photoUrl || null,
+    teacherPhotoFallback: facultyRecord?.fallbackPhotoUrl || null,
   };
 
   const designPatch = {

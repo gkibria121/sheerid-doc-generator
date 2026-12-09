@@ -10,6 +10,7 @@ import {
   resolveTextPalette,
 } from '../utils/cardDesignConfig';
 import CardBarcode from './CardBarcode';
+import SmartImage from './SmartImage';
 
 const LanyardSlot = ({ widthPx }) => (
   <div
@@ -31,46 +32,66 @@ const LanyardSlot = ({ widthPx }) => (
   />
 );
 
-const LogoBadge = ({ logo, size, borderColor = 'transparent', bg = '#ffffff', shadow = false }) => (
-  <div
-    style={{
-      width: `${size}px`,
-      height: `${size}px`,
-      background: bg,
-      borderRadius: '50%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexShrink: 0,
-      overflow: 'hidden',
-      border: borderColor !== 'transparent' ? `2px solid ${borderColor}` : 'none',
-      boxShadow: shadow ? '0 4px 12px rgba(0,0,0,0.16)' : 'none',
-    }}
-  >
-    {logo ? (
-      <img
+const LogoBadge = ({ logo, fallbackLogo, size, borderColor = 'transparent', bg = '#ffffff', shadow = false }) => {
+  const placeholder = (
+    <svg width={Math.round(size * 0.8)} height={Math.round(size * 0.8)} viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="#334155" />
+      <text x="50" y="56" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700">
+        LOGO
+      </text>
+    </svg>
+  );
+
+  return (
+    <div
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        background: bg,
+        borderRadius: '50%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        overflow: 'hidden',
+        border: borderColor !== 'transparent' ? `2px solid ${borderColor}` : 'none',
+        boxShadow: shadow ? '0 4px 12px rgba(0,0,0,0.16)' : 'none',
+      }}
+    >
+      <SmartImage
         src={logo}
+        fallbackSrc={fallbackLogo}
+        fallbackElement={placeholder}
         alt="Institution Logo"
         style={{ width: `${Math.round(size * 0.84)}px`, height: `${Math.round(size * 0.84)}px`, objectFit: 'contain' }}
       />
-    ) : (
-      <svg width={Math.round(size * 0.8)} height={Math.round(size * 0.8)} viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="42" fill="#334155" />
-        <text x="50" y="56" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700">
-          LOGO
-        </text>
-      </svg>
-    )}
-  </div>
-);
+    </div>
+  );
+};
 
-const PortraitPhoto = ({ photo, shape, width, height, borderColor, showBorder, isDark }) => {
+const PortraitPhoto = ({ photo, fallbackPhoto, shape, width, height, borderColor, showBorder, isDark }) => {
   const isCircle = shape === 'circle';
   const isSquare = shape === 'square';
   const finalW = isCircle || isSquare ? Math.min(width, height) : width;
   const finalH = isCircle || isSquare ? finalW : height;
   const radius =
     isCircle ? '50%' : shape === 'rect' ? '2px' : shape === 'square' ? '12px' : '12px';
+
+  const placeholder = (
+    <div
+      style={{
+        color: isDark ? '#94a3b8' : '#64748b',
+        fontSize: `${Math.max(12, Math.round(finalW * 0.11))}px`,
+        fontWeight: 600,
+        textAlign: 'center',
+        lineHeight: 1.35,
+      }}
+    >
+      PHOTO
+      <br />
+      {isCircle || isSquare ? '1 × 1' : '3 × 4'}
+    </div>
+  );
 
   return (
     <div
@@ -88,23 +109,13 @@ const PortraitPhoto = ({ photo, shape, width, height, borderColor, showBorder, i
         boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
       }}
     >
-      {photo ? (
-        <img src={photo} alt="Cardholder" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      ) : (
-        <div
-          style={{
-            color: isDark ? '#94a3b8' : '#64748b',
-            fontSize: `${Math.max(12, Math.round(finalW * 0.11))}px`,
-            fontWeight: 600,
-            textAlign: 'center',
-            lineHeight: 1.35,
-          }}
-        >
-          PHOTO
-          <br />
-          {isCircle || isSquare ? '1 × 1' : '3 × 4'}
-        </div>
-      )}
+      <SmartImage
+        src={photo}
+        fallbackSrc={fallbackPhoto}
+        fallbackElement={placeholder}
+        alt="Cardholder"
+        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+      />
     </div>
   );
 };
@@ -127,6 +138,8 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
   const holderName = isTeacher ? data.teacherFullName || data.studentName : data.studentName;
   const holderId = isTeacher ? data.employeeID || data.studentID : data.studentID;
   const holderPhoto = isTeacher ? data.teacherPhoto : data.studentPhoto;
+  const holderPhotoFallback = isTeacher ? data.teacherPhotoFallback : data.studentPhotoFallback;
+  const logoFallback = data.universityLogoFallback || null;
   const subtitle = isTeacher
     ? data.idCardSubtitle || 'FACULTY & STAFF ID CARD'
     : data.cardSubtitle || 'STUDENT IDENTIFICATION CARD';
@@ -172,9 +185,10 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
     ) : null;
 
   const watermarkLayer =
-    design.showLogoWatermark && data.universityLogo ? (
-      <img
+    design.showLogoWatermark && (data.universityLogo || logoFallback) ? (
+      <SmartImage
         src={data.universityLogo}
+        fallbackSrc={logoFallback}
         alt=""
         aria-hidden="true"
         style={{
@@ -291,7 +305,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
               textAlign: 'center',
             }}
           >
-            <LogoBadge logo={data.universityLogo} size={Math.round(82 * u)} shadow />
+            <LogoBadge logo={data.universityLogo} fallbackLogo={logoFallback} size={Math.round(82 * u)} shadow />
             <div style={{ margin: `${Math.round(10 * u)}px 0` }}>
               <div style={{ fontSize: px(18), fontWeight: 800, lineHeight: 1.2 }}>{data.universityName}</div>
               <div
@@ -336,6 +350,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             <div style={{ display: 'flex', gap: px(22), alignItems: 'flex-start' }}>
               <PortraitPhoto
                 photo={holderPhoto}
+                fallbackPhoto={holderPhotoFallback}
                 shape={design.photoShape}
                 width={Math.round(126 * u)}
                 height={Math.round(162 * u)}
@@ -447,7 +462,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
         >
           {/* Header */}
           <div style={{ display: 'flex', alignItems: 'center', gap: px(12), width: '100%' }}>
-            <LogoBadge logo={data.universityLogo} size={Math.round(58 * u)} borderColor={accent} />
+            <LogoBadge logo={data.universityLogo} fallbackLogo={logoFallback} size={Math.round(58 * u)} borderColor={accent} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: px(19), fontWeight: 800, color: palette.primary, lineHeight: 1.15 }}>
                 {data.universityName}
@@ -462,6 +477,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
           <div style={{ margin: `${Math.round(14 * u)}px 0` }}>
             <PortraitPhoto
               photo={holderPhoto}
+              fallbackPhoto={holderPhotoFallback}
               shape={design.photoShape}
               width={Math.round(156 * u)}
               height={Math.round(192 * u)}
@@ -603,7 +619,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             textAlign: vertical ? 'center' : 'left',
           }}
         >
-          <LogoBadge logo={data.universityLogo} size={Math.round((vertical ? 64 : 74) * u)} shadow />
+          <LogoBadge logo={data.universityLogo} fallbackLogo={logoFallback} size={Math.round((vertical ? 64 : 74) * u)} shadow />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: px(vertical ? 20 : 25), fontWeight: 800, lineHeight: 1.15 }}>
               {data.universityName}
@@ -640,6 +656,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             <div style={{ marginTop: px(16) }}>
               <PortraitPhoto
                 photo={holderPhoto}
+                fallbackPhoto={holderPhotoFallback}
                 shape={design.photoShape}
                 width={Math.round(158 * u)}
                 height={Math.round(192 * u)}
@@ -702,6 +719,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             <div style={{ display: 'flex', gap: px(24), alignItems: 'center' }}>
               <PortraitPhoto
                 photo={holderPhoto}
+                fallbackPhoto={holderPhotoFallback}
                 shape={design.photoShape}
                 width={Math.round(138 * u)}
                 height={Math.round(174 * u)}
@@ -791,7 +809,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: px(12), minWidth: 0 }}>
-            <LogoBadge logo={data.universityLogo} size={Math.round((vertical ? 54 : 62) * u)} borderColor={palette.border} />
+            <LogoBadge logo={data.universityLogo} fallbackLogo={logoFallback} size={Math.round((vertical ? 54 : 62) * u)} borderColor={palette.border} />
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: px(vertical ? 18 : 22), fontWeight: 800, color: palette.primary, lineHeight: 1.15 }}>
                 {data.universityName}
@@ -833,6 +851,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
           >
             <PortraitPhoto
               photo={holderPhoto}
+              fallbackPhoto={holderPhotoFallback}
               shape={design.photoShape}
               width={Math.round(162 * u)}
               height={Math.round(196 * u)}
@@ -892,6 +911,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             <div style={{ display: 'flex', gap: px(26), alignItems: 'center' }}>
               <PortraitPhoto
                 photo={holderPhoto}
+                fallbackPhoto={holderPhotoFallback}
                 shape={design.photoShape}
                 width={Math.round(140 * u)}
                 height={Math.round(178 * u)}
@@ -987,7 +1007,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             color: onAccent,
           }}
         >
-          <LogoBadge logo={data.universityLogo} size={Math.round((vertical ? 64 : 76) * u)} shadow />
+          <LogoBadge logo={data.universityLogo} fallbackLogo={logoFallback} size={Math.round((vertical ? 64 : 76) * u)} shadow />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: px(vertical ? 19 : 25), fontWeight: 900, letterSpacing: '0.3px', lineHeight: 1.15 }}>
               {data.universityName}
@@ -1063,6 +1083,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
             <div style={{ display: 'flex', gap: px(24), alignItems: 'center' }}>
               <PortraitPhoto
                 photo={holderPhoto}
+                fallbackPhoto={holderPhotoFallback}
                 shape={design.photoShape}
                 width={Math.round(140 * u)}
                 height={Math.round(176 * u)}
@@ -1153,6 +1174,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
       >
         <LogoBadge
           logo={data.universityLogo}
+          fallbackLogo={logoFallback}
           size={Math.round((vertical ? 70 : 88) * u)}
           borderColor={isExecutive ? accent : 'transparent'}
           shadow
@@ -1195,6 +1217,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
         >
           <PortraitPhoto
             photo={holderPhoto}
+            fallbackPhoto={holderPhotoFallback}
             shape={design.photoShape}
             width={Math.round(158 * u)}
             height={Math.round(194 * u)}
@@ -1255,6 +1278,7 @@ const IdCardFront = forwardRef(({ data = {}, design: designProp, role = 'student
         >
           <PortraitPhoto
             photo={holderPhoto}
+            fallbackPhoto={holderPhotoFallback}
             shape={design.photoShape}
             width={Math.round(138 * u)}
             height={Math.round(176 * u)}

@@ -8,6 +8,7 @@ import {
   resolveTextPalette,
 } from '../utils/cardDesignConfig';
 import CardBarcode from './CardBarcode';
+import SmartImage from './SmartImage';
 
 const IdCardBack = forwardRef(({ data = {}, design: designProp, role = 'student' }, ref) => {
   const design = { ...DEFAULT_CARD_DESIGN, ...(designProp || {}) };
@@ -262,20 +263,20 @@ const IdCardBack = forwardRef(({ data = {}, design: designProp, role = 'student'
               overflow: 'hidden',
             }}
           >
-            {data.universityLogo ? (
-              <img
-                src={data.universityLogo}
-                alt="Institution Logo"
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-              />
-            ) : (
-              <svg width="100%" height="100%" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="#334155" />
-                <text x="50" y="56" textAnchor="middle" fill="#ffffff" fontSize="16" fontWeight="700">
-                  LOGO
-                </text>
-              </svg>
-            )}
+            <SmartImage
+              src={data.universityLogo}
+              fallbackSrc={data.universityLogoFallback || null}
+              fallbackElement={
+                <svg width="100%" height="100%" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="#334155" />
+                  <text x="50" y="56" textAnchor="middle" fill="#ffffff" fontSize="16" fontWeight="700">
+                    LOGO
+                  </text>
+                </svg>
+              }
+              alt="Institution Logo"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
           </div>
         </div>
       </div>

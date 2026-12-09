@@ -350,6 +350,7 @@ const App = () => {
         backgroundColor: options.transparent ? null : '#ffffff',
         scale: options.scale || 3,
         useCORS: true,
+        allowTaint: false,
         logging: false,
       });
       canvas.toBlob((blob) => {
@@ -358,7 +359,9 @@ const App = () => {
       });
     } catch (err) {
       console.error(err);
-      alert('Export failed');
+      alert(
+        'PNG export was blocked by a remote image host without CORS headers. Use "Print Studio" to print/save PDF, or use a CORS-enabled image URL / local upload.'
+      );
       setIsGenerating(false);
     }
   };
@@ -387,6 +390,7 @@ const App = () => {
           backgroundColor: null,
           scale: 3,
           useCORS: true,
+          allowTaint: false,
           logging: false,
         });
         return { name, data: canvas.toDataURL('image/png').split(',')[1] };
@@ -411,7 +415,9 @@ const App = () => {
       setIsGenerating(false);
     } catch (err) {
       console.error(err);
-      alert('Export failed');
+      alert(
+        'ZIP export was blocked by a remote image host without CORS headers. Use "Print Studio" to print/save PDF, or use a CORS-enabled image URL / local upload.'
+      );
       setIsGenerating(false);
     }
   };
