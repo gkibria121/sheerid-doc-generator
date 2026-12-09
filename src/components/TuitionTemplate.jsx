@@ -12,6 +12,21 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
   const dueDateText = formatCalendarDate(data.dueDate, dateFmt);
   const fees = data.tuition?.fees || {};
 
+  const rowCell = { padding: '12px 15px', borderBottom: '1px solid #dee2e6' };
+  const amountCell = { ...rowCell, textAlign: 'right', whiteSpace: 'nowrap' };
+
+  const rows = [
+    ['Tuition - Undergraduate - 15 Hours', tuition.baseAmount ?? 9650],
+    [`Differential Tuition - ${data.college}`, tuition.differentialAmount ?? 975],
+    ['Student Service Fee', fees.studentService ?? 340],
+    ['Computer Service Fee', fees.computerService ?? 210],
+    ['Library Fee', fees.library ?? 150],
+    ['Medical Fee', fees.medical ?? 95],
+    ['Other Required Fees', fees.other ?? 680],
+    ['Student Operations Fee', fees.intlOps ?? 75],
+    ['Student Health Insurance', fees.insurance ?? 1650],
+  ];
+
   return (
     <div
       ref={ref}
@@ -27,31 +42,35 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
         position: 'relative',
       }}
     >
-      
-
+      {/* Header */}
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
+          gap: '24px',
           borderBottom: '3px solid #50212f',
           paddingBottom: '15px',
           marginBottom: '20px',
         }}
       >
-        <div className="logo-text">
-          <h1 style={{ margin: 0, fontSize: '26px', color: '#50212f' }}>{data.universityName}</h1>
-          <p style={{ margin: 0, fontSize: '14px' }}>Student Business Services </p>
+        <div className="logo-text" style={{ flex: '1 1 auto', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: '26px', color: '#50212f', lineHeight: 1.2 }}>
+            {data.universityName}
+          </h1>
+          <p style={{ margin: 0, fontSize: '14px' }}>Student Business Services</p>
         </div>
-        <div style={{ textAlign: 'right' }}>
-          <strong>ACCOUNT STATEMENT</strong>
-        
+        <div style={{ textAlign: 'right', flex: '0 0 auto', whiteSpace: 'nowrap', fontSize: '14px' }}>
+          <strong style={{ display: 'block', fontSize: '16px', marginBottom: '4px' }}>
+            ACCOUNT STATEMENT
+          </strong>
           Statement Date: {statementDateText}
           <br />
           Payment Due Date: {dueDateText}
         </div>
       </div>
 
+      {/* Student info */}
       <div style={{ marginBottom: '25px' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <tbody>
@@ -60,11 +79,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
                 <strong>To:</strong>
               </td>
               <td style={{ padding: '5px 0' }}>{data.studentName}</td>
-            </tr>
-            <tr>
-              <td style={{ padding: '5px 0' }} />
-              <td style={{ padding: '5px 0' }}>{data.address}</td>
-            </tr>
+            </tr> 
             <tr>
               <td style={{ padding: '5px 0' }}>
                 <strong>Student ID:</strong>
@@ -81,6 +96,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
         </table>
       </div>
 
+      {/* Charges */}
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr>
@@ -107,91 +123,51 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', width: '70%' }}>
-              Tuition - Undergraduate - 15 Hours
-            </td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(tuition.baseAmount ?? 9650)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>
-              Differential Tuition - {data.college}
-            </td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(tuition.differentialAmount ?? 975)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Student Service Fee</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.studentService ?? 340)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Computer Service Fee</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.computerService ?? 210)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Library Fee</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.library ?? 150)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Medical Fee</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.medical ?? 95)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Other Required Fees</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.other ?? 680)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Student Operations Fee</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.intlOps ?? 75)}
-            </td>
-          </tr>
-          <tr>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6' }}>Student Health Insurance</td>
-            <td style={{ padding: '12px 15px', borderBottom: '1px solid #dee2e6', textAlign: 'right' }}>
-              {money(fees.insurance ?? 1650)}
-            </td>
-          </tr>
+          {rows.map(([label, value], i) => (
+            <tr key={i}>
+              <td style={{ ...rowCell, ...(i === 0 ? { width: '70%' } : {}) }}>{label}</td>
+              <td style={amountCell}>{money(value)}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
 
+      {/* Totals */}
       <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '2px solid #dee2e6', textAlign: 'right' }}>
-        <table style={{ width: '48%', marginLeft: 'auto' }}>
+        <table style={{ width: '60%', marginLeft: 'auto', borderCollapse: 'collapse' }}>
           <tbody>
             <tr>
               <td style={{ padding: '5px' }}>Total Charges:</td>
-              <td style={{ padding: '5px', textAlign: 'right' }}>
+              <td style={{ padding: '5px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                 {money(tuition.totalAmount ?? 13825)}
               </td>
             </tr>
             <tr>
               <td style={{ padding: '5px' }}>Payments/Credits (as of {statementDateText}):</td>
-              <td style={{ padding: '5px', textAlign: 'right' }}>
+              <td style={{ padding: '5px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                 ({money(tuition.totalAmount ?? 13825)})
               </td>
             </tr>
             <tr>
-              <td style={{ padding: '5px', fontWeight: 'bold', fontSize: '18px', color: '#50212f' }}>BALANCE DUE:</td>
-              <td style={{ padding: '5px', textAlign: 'right', fontWeight: 'bold', fontSize: '18px', color: '#50212f' }}>
+              <td style={{ padding: '5px', fontWeight: 'bold', fontSize: '18px', color: '#50212f' }}>
+                BALANCE DUE:
+              </td>
+              <td
+                style={{
+                  padding: '5px',
+                  textAlign: 'right',
+                  whiteSpace: 'nowrap',
+                  fontWeight: 'bold',
+                  fontSize: '18px',
+                  color: '#50212f',
+                }}
+              >
                 {money(0)}
               </td>
             </tr>
           </tbody>
         </table>
-      </div> 
+      </div>
     </div>
   );
 });
