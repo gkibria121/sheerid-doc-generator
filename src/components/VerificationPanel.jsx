@@ -146,9 +146,7 @@ const VerificationPanel = ({
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-primary">Verification Readiness</h3>
-        <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-danger/15 text-danger border border-danger/30">
-          Sample Mode
-        </span>
+         
       </div>
       <p className="text-[11px] text-foreground/65 leading-snug -mt-2">
         Checks that the fixture contains every data point a student verification flow expects. Output stays
@@ -243,7 +241,7 @@ const VerificationPanel = ({
             type="text"
             name="studentName"
             value={formData.studentName || ''}
-            placeholder="e.g. Alex Sample"
+            placeholder="e.g. Alex"
             onChange={(e) => setField('studentName', e.target.value)}
             className={inputClasses}
           />

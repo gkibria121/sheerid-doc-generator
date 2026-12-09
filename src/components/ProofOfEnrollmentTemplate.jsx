@@ -112,7 +112,7 @@ const ProofOfEnrollmentTemplate = forwardRef(({ data }, ref) => {
           </h1>
           <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>
             {data.universityAbbr ? `${data.universityAbbr} · ` : ''}
-            Office of the University Registrar (Sample Fixture)
+            Office of the University Registrar 
           </div>
           <div style={{ fontSize: '11px', color: '#64748b' }}>
             {data.universityAddress || '1420 Sample Pkwy, Mapleton, WI 53000'}
@@ -135,7 +135,7 @@ const ProofOfEnrollmentTemplate = forwardRef(({ data }, ref) => {
           Proof of Enrollment
         </h2>
         <div style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>
-          Current enrolment verification summary · Sample fixture
+          Current enrolment verification summary · 
         </div>
       </div>
 
@@ -168,7 +168,7 @@ const ProofOfEnrollmentTemplate = forwardRef(({ data }, ref) => {
       <div style={{ fontSize: '14px', lineHeight: 1.9, textAlign: 'justify', marginBottom: '30px' }}>
         <p style={{ marginTop: 0, marginBottom: '16px' }}>To Whom It May Concern:</p>
         <p style={{ marginTop: 0, marginBottom: '16px' }}>
-          This sample fixture certifies that <strong>{data.studentName || 'Sample Student'}</strong> (Student ID:{' '}
+          This fixture certifies that <strong>{data.studentName || 'Sample Student'}</strong> (Student ID:{' '}
           <strong>{data.studentID || 'TEST-000-0000'}</strong>) is recorded as a{' '}
           <strong>{enrollmentStatus}</strong> student at <strong>{data.universityName || 'Sample University'}</strong>{' '}
           for the <strong>{academicYear}</strong> academic year, <strong>{term}</strong> term.

@@ -178,10 +178,7 @@ const SalaryStatementTemplate = forwardRef(({ data }, ref) => {
             fontSize: '8px',
             textAlign: 'center',
           }}
-        >
-          <div>
-            Synthetic sample payroll statement for testing only. Fictional Payroll Desk: {payrollPhone}
-          </div>
+        > 
         </div>
       </div>
     </div>

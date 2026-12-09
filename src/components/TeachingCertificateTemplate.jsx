@@ -52,7 +52,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
               marginBottom: '10px',
             }}
           >
-            Sample Teaching Certificate
+             Teaching Certificate
           </div>
 
           <div
@@ -68,7 +68,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
         {/* Certificate Content */}
         <div style={{ marginBottom: '20px', fontSize: '11px' }}>
           <div style={{ textAlign: 'center', marginBottom: '14px', fontSize: '12px', fontStyle: 'italic' }}>
-            Sample fixture record for
+            Fixture record for
           </div>
 
           <div
@@ -86,7 +86,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
           </div>
 
           <div style={{ textAlign: 'center', marginBottom: '15px', fontSize: '11px' }}>
-            assigned as a sample faculty profile in the field of <strong>{data.department}</strong> at{' '}
+            assigned as a   faculty profile in the field of <strong>{data.department}</strong> at{' '}
             {data.universityName}.
           </div>
 
@@ -107,7 +107,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
           </div>
 
           <div style={{ marginBottom: '14px', fontSize: '10px', color: '#444444' }}>
-            Synthetic sample credential generated for UI and layout testing only — holds no official certification value.
+            Synthetic   credential generated for UI and layout testing only — holds no official certification value.
           </div>
 
           <div style={{ textAlign: 'center', marginBottom: '14px', fontSize: '10px' }}>
@@ -163,7 +163,7 @@ const TeachingCertificateTemplate = forwardRef(({ data }, ref) => {
             fontSize: '8px',
           }}
         >
-          Sample Fixture Ref: {certNo}
+            Fixture Ref: {certNo}
         </div>
       </div>
     </div>

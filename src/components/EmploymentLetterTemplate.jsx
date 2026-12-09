@@ -10,7 +10,7 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
   const hrEmail =
     data.hrEmail || `hr@${data.universityDomain || 'sample.example.edu'}`;
   const employmentStatus = data.employmentStatus || 'Full-time Faculty Member';
-  const refNo = data.employmentRefNo || `HR-SAMPLE-${data.employeeID || '001'}`;
+  const refNo = data.employmentRefNo || `HR-${data.employeeID || '001'}`;
 
   return (
     <div
@@ -63,7 +63,7 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
             {data.universityName}
           </div>
           <div style={{ fontSize: '11px', color: '#000000', marginBottom: '3px' }}>
-            Office of Human Resources (Sample Fixture)
+            Office of Human Resources 
           </div>
           <div style={{ fontSize: '10px', color: '#000000', marginBottom: '4px' }}>
             {data.universityAddress}
@@ -92,20 +92,20 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
         {/* Subject Line */}
         <div style={{ marginBottom: '14px', textAlign: 'center' }}>
           <div style={{ fontSize: '14px', fontWeight: 'bold', textDecoration: 'underline' }}>
-            SAMPLE EMPLOYMENT LETTER FIXTURE
+           EMPLOYMENT LETTER FIXTURE
           </div>
         </div>
 
         {/* Body */}
         <div style={{ marginBottom: '14px', fontSize: '11px' }}>
-          This sample fixture indicates that <strong>{data.teacherFullName}</strong> is assigned as a{' '}
+          This fixture indicates that <strong>{data.teacherFullName}</strong> is assigned as a{' '}
           {employmentStatus.toLowerCase()} in this synthetic test record for {data.universityName}.
         </div>
 
         {/* Employment Details */}
         <div style={{ marginBottom: '14px' }}>
           <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '6px', textAlign: 'center' }}>
-            SAMPLE EMPLOYMENT DETAILS
+           EMPLOYMENT DETAILS
           </div>
           <div style={{ border: '1px solid #000000', fontSize: '10px' }}>
             <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
@@ -169,7 +169,7 @@ const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
             textAlign: 'center',
           }}
         >
-          <div style={{ marginBottom: '2px', fontWeight: 'bold' }}>SAMPLE TEST FIXTURE — NOT AN OFFICIAL RECORD</div>
+          <div style={{ marginBottom: '2px', fontWeight: 'bold' }}>TEST FIXTURE — NOT AN OFFICIAL RECORD</div>
           <div>
             Fictional HR Test Desk: {hrPhone} | Ref: {refNo}
           </div>

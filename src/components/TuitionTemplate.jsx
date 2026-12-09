@@ -41,7 +41,7 @@ const TuitionTemplate = forwardRef(({ data }, ref) => {
       >
         <div className="logo-text">
           <h1 style={{ margin: 0, fontSize: '26px', color: '#50212f' }}>{data.universityName}</h1>
-          <p style={{ margin: 0, fontSize: '14px' }}>Student Business Services (Sample Fixture)</p>
+          <p style={{ margin: 0, fontSize: '14px' }}>Student Business Services </p>
         </div>
         <div style={{ textAlign: 'right' }}>
           <strong>ACCOUNT STATEMENT</strong>

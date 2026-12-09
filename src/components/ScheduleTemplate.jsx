@@ -24,7 +24,7 @@ const ScheduleTemplate = forwardRef(({ data }, ref) => {
 
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
         <h1 style={{ margin: 0, fontSize: '24px', color: '#50212f' }}>{data.universityName}</h1>
-        <h2 style={{ margin: '5px 0', fontSize: '18px', fontWeight: 'normal' }}>Sample Student Course Schedule</h2>
+        <h2 style={{ margin: '5px 0', fontSize: '18px', fontWeight: 'normal' }}>Student Course Schedule</h2>
       </div>
 
       <div

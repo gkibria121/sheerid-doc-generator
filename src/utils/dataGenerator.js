@@ -25,12 +25,12 @@ const FALLBACK_CONFIG = {
       backgroundImageUrl: null,
       accentColor: '#1d4ed8',
       secondaryColor: '#0ea5e9',
-      cardSubtitle: 'SAMPLE STUDENT TEST CARD',
-      facultyCardSubtitle: 'SAMPLE FACULTY TEST CARD',
+      cardSubtitle: 'STUDENT TEST CARD',
+      facultyCardSubtitle: 'FACULTY TEST CARD',
       cardNotice:
-        'SAMPLE TEST FIXTURE — Fictional institution card for UI/layout testing only. Not a valid identification credential.',
+        'TEST FIXTURE — Fictional institution card for UI/layout testing only. Not a valid identification credential.',
       facultyCardNotice:
-        'SAMPLE TEST FIXTURE — Fictional faculty card for UI/layout testing only. Not a valid identification credential.',
+        'TEST FIXTURE — Fictional faculty card for UI/layout testing only. Not a valid identification credential.',
       emergencyContact: 'Test Safety Desk: (555) 014-0140 | Card Office: (555) 014-0192',
       facultyEmergencyContact: 'Test Safety Desk: (555) 014-0140 | HR Desk: (555) 014-0188',
       hrPhone: '(555) 014-0188',
@@ -321,7 +321,7 @@ export const generateStudentFromConfig = (rawConfig, options = {}) => {
     cardNotice:
       studentRecord?.cardNotice ||
       inst.cardNotice ||
-      'SAMPLE TEST FIXTURE — Fictional institution card for UI/layout testing only.',
+      'TEST FIXTURE — Fictional institution card for UI/layout testing only.',
     cardColor: inst.accentColor || '#1d4ed8',
     academicYear: studentRecord?.academicYear || semesterDefaults.academicYear,
     bloodGroup: studentRecord?.bloodGroup || 'O+',
@@ -419,11 +419,11 @@ export const generateTeacherFromConfig = (rawConfig, options = {}) => {
     payPeriodEnd,
     idIssueDate,
     idValidDate,
-    idCardSubtitle: facultyRecord?.idCardSubtitle || inst.facultyCardSubtitle || 'SAMPLE FACULTY TEST CARD',
+    idCardSubtitle: facultyRecord?.idCardSubtitle || inst.facultyCardSubtitle || 'FACULTY TEST CARD',
     cardNotice:
       facultyRecord?.cardNotice ||
       inst.facultyCardNotice ||
-      'SAMPLE TEST FIXTURE — Fictional faculty card for UI/layout testing only.',
+      'TEST FIXTURE — Fictional faculty card for UI/layout testing only.',
     idColor: inst.accentColor || '#b91c1c',
     academicYear: facultyRecord?.academicYear || 'Main Campus',
     bloodGroup: facultyRecord?.bloodGroup || 'O+',

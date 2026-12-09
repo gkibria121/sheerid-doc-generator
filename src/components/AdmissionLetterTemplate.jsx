@@ -73,7 +73,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
           {data.universityName}
         </h1>
         <div style={{ fontSize: '16px', color: '#666', marginTop: '5px', fontStyle: 'italic' }}>
-          Office of Admissions (Sample Fixture)
+          Office of Admissions 
         </div>
       </div>
 
@@ -87,7 +87,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
         }}
       >
         <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1a365d', margin: 0, letterSpacing: '1px' }}>
-          SAMPLE LETTER OF ADMISSION
+           LETTER OF ADMISSION
         </h2>
       </div>
 
@@ -101,7 +101,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
         </p>
         <p style={{ marginBottom: '18px', textIndent: '2em' }}>
           We are pleased to inform you that you have been admitted to <strong>{data.universityName}</strong> for the{' '}
-          <strong>{data.term}</strong> semester. The Admissions Committee reviewed your sample application profile for
+          <strong>{data.term}</strong> semester. The Admissions Committee reviewed your  application profile for
           this test fixture.
         </p>
 
@@ -172,7 +172,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
             lineHeight: 1.3,
           }}
         >
-          SAMPLE
+           
           <br />
           TEST FIXTURE
         </div>

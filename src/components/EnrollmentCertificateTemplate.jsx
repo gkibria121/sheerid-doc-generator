@@ -69,7 +69,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
         />
         <div>
           <h1 style={{ fontSize: '24px', fontWeight: 'bold', margin: '0', color: '#333' }}>{data.universityName}</h1>
-          <div style={{ fontSize: '14px', color: '#666' }}>Office of the University Registrar (Sample Fixture)</div>
+          <div style={{ fontSize: '14px', color: '#666' }}>Office of the University Registrar </div>
           <div style={{ fontSize: '12px', color: '#888' }}>
             {data.universityAddress || '1420 Sample Pkwy, Mapleton, WI 53000'}
           </div>
@@ -86,7 +86,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
             letterSpacing: '1px',
           }}
         >
-          Sample Certificate of Enrollment
+         Certificate of Enrollment
         </h2>
       </div>
 
@@ -99,7 +99,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
         <p style={{ marginBottom: '26px' }}>To Whom It May Concern:</p>
 
         <p>
-          This sample certificate indicates that <strong>{data.studentName}</strong> (Student ID:{' '}
+          This certificate indicates that <strong>{data.studentName}</strong> (Student ID:{' '}
           <strong>{data.studentID}</strong>) is listed as a <strong>{enrollmentStatus}</strong> student in this test
           record for {data.universityName}.
         </p>
@@ -136,9 +136,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
           <div style={{ fontSize: '14px', color: '#666' }}>University Registrar</div>
         </div>
 
-        <div style={{ textAlign: 'right', fontSize: '12px', color: '#888', maxWidth: '220px' }}>
-          <em>Sample test document — fictional institution data with no official validity.</em>
-        </div>
+         
       </div>
     </div>
   );

@@ -206,7 +206,7 @@ const DocumentEditorPanel = ({
       .filter(Boolean);
     onPatchFormData((prev) => ({
       ...prev,
-      subjects: items.length > 0 ? items : ['Sample Subject'],
+      subjects: items.length > 0 ? items : ['Subject'],
     }));
   };
 
@@ -258,13 +258,10 @@ const DocumentEditorPanel = ({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold text-primary">
             {userMode === 'student' ? 'Academic Docs & Letters' : 'Faculty Docs & Letters'}
-          </h3>
-          <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-danger/15 text-danger border border-danger/30">
-            Sample Mode
-          </span>
+          </h3> 
         </div>
         <p className="text-[11px] text-foreground/65 leading-snug">
-          Edit dates, terms, and details across all watermarked sample documents and letters.
+          Edit dates, terms, and details across all watermarked documents and letters.
         </p>
 
         {/* Quick canvas switcher shortcuts so user can inspect the docs they're editing */}

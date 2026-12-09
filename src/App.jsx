@@ -393,7 +393,7 @@ const App = () => {
         },
         {
           id: 'tuition-statement',
-          title: 'Sample Tuition Statement',
+          title: 'Tuition Statement',
           category: 'academic',
           categoryLabel: 'Academic Documents',
           description: 'Watermarked mock billing summary • Full-page PNG',
@@ -405,7 +405,7 @@ const App = () => {
         },
         {
           id: 'official-transcript',
-          title: 'Sample Transcript',
+          title: 'Official Transcript',
           category: 'academic',
           categoryLabel: 'Academic Documents',
           description: 'Watermarked mock academic record & GPA • Full-page PNG',
@@ -417,7 +417,7 @@ const App = () => {
         },
         {
           id: 'course-schedule',
-          title: 'Sample Course Schedule',
+          title: 'Course Schedule',
           category: 'academic',
           categoryLabel: 'Academic Documents',
           description: 'Watermarked mock class timetable • Full-page PNG',
@@ -429,7 +429,7 @@ const App = () => {
         },
         {
           id: 'admission-letter',
-          title: 'Sample Admission Letter',
+          title: 'Admission Letter',
           category: 'letters',
           categoryLabel: 'Letters & Certificates',
           description: 'Watermarked mock acceptance letter • Full-page PNG',
@@ -441,7 +441,7 @@ const App = () => {
         },
         {
           id: 'enrollment-cert',
-          title: 'Sample Enrollment Certificate',
+          title: 'Enrollment Certificate',
           category: 'letters',
           categoryLabel: 'Letters & Certificates',
           description: 'Watermarked mock enrollment fixture • Full-page PNG',
@@ -453,7 +453,7 @@ const App = () => {
         },
         {
           id: 'proof-of-enrollment',
-          title: 'Sample Proof of Enrollment',
+          title: 'Proof of Enrollment',
           category: 'letters',
           categoryLabel: 'Letters & Certificates',
           description: 'Verification summary: name, institution, academic year, term, issue & expiry • Full-page PNG',
@@ -493,7 +493,7 @@ const App = () => {
       },
       {
         id: 'teaching-certificate',
-        title: 'Sample Teaching Certificate',
+        title: 'Teaching Certificate',
         category: 'faculty-docs',
         categoryLabel: 'Faculty Documents',
         description: 'Watermarked mock teaching fixture • Full-page PNG',
@@ -505,7 +505,7 @@ const App = () => {
       },
       {
         id: 'employment-letter',
-        title: 'Sample Employment Letter',
+        title: 'Employment Letter',
         category: 'faculty-docs',
         categoryLabel: 'Faculty Documents',
         description: 'Watermarked mock employment letter • Full-page PNG',
@@ -517,7 +517,7 @@ const App = () => {
       },
       {
         id: 'salary-statement',
-        title: 'Sample Salary Statement',
+        title: 'Salary Statement',
         category: 'faculty-docs',
         categoryLabel: 'Faculty Documents',
         description: 'Watermarked mock payroll fixture • Full-page PNG',

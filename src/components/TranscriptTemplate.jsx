@@ -28,7 +28,7 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
         <h2 style={{ margin: '5px 0', fontSize: '20px', fontWeight: 'normal' }}>
           Office of the University Registrar
         </h2>
-        <h3 style={{ margin: '5px 0' }}>Sample Academic Transcript</h3>
+        <h3 style={{ margin: '5px 0' }}>  Academic Transcript</h3>
       </div>
 
       <div style={{ marginBottom: '20px', border: '1px solid #ccc', padding: '15px' }}>
