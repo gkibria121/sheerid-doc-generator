@@ -217,11 +217,14 @@ export const generateRandomData = () => {
         }
     },
     // Student Card specific
-    cardSubtitle: 'INTERNATIONAL STUDENT ID CARD',
+    cardSubtitle: 'STUDENT IDENTIFICATION CARD',
     cardIssueDate: formatDate(cardIssueDate),
     cardValidDate: formatDate(cardValidDate),
     cardNotice: 'This card is the property of the university and must be returned upon request. If found, please return to the nearest university office.',
-    cardColor: faker.helpers.arrayElement(['#3b82f6', '#10b981', '#8b5cf6', '#ef4444', '#f59e0b', '#06b6d4', '#ec4899']),
+    cardColor: faker.helpers.arrayElement(['#1d4ed8', '#047857', '#6d28d9', '#b91c1c', '#b45309', '#0f766e']),
+    academicYear: faker.helpers.arrayElement(['2025 - 2026', 'Class of 2028', 'Grade 11', 'Undergraduate']),
+    bloodGroup: faker.helpers.arrayElement(['O+', 'A+', 'B+', 'AB+', 'O-', 'A-']),
+    emergencyContact: 'Campus Security: (555) 123-4567 | Registrar: (555) 123-4510',
     studentPhoto: null
   };
 };
@@ -369,6 +372,9 @@ export const generateTeacherData = () => {
     idValidDate: formatDate(idValidDate),
     idCardSubtitle: 'FACULTY IDENTIFICATION CARD',
     idColor: faker.helpers.arrayElement(['#dc2626', '#059669', '#7c3aed', '#d97706', '#0891b2']),
+    academicYear: 'Main Campus',
+    bloodGroup: faker.helpers.arrayElement(['O+', 'A+', 'B+', 'AB+']),
+    emergencyContact: 'Campus Security: (555) 123-4567 | HR Dept: (555) 123-4500',
     
     // Salary info
     baseSalary: baseSalary,
